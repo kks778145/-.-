@@ -601,6 +601,14 @@ button { color: inherit; }
   100% { opacity: 0.85; transform: translateY(110vh) rotate(700deg); }
 }
 
+/* ---------- 선생님 승인 대기 ---------- */
+.pending-card { padding: 22px 18px 18px; display: flex; flex-direction: column; gap: 12px; text-align: center; }
+.pending-card .field { text-align: left; }
+.pending-card .empty-emoji { margin: 0; font-size: 44px; }
+.pending-title { margin: 0; font-size: 21px; font-weight: 800; color: var(--green); letter-spacing: -0.02em; }
+.pending-who { margin: 0; font-size: 16px; font-weight: 800; color: var(--green); display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; }
+.pending-desc { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+
 /* ---------- 데스크톱 ---------- */
 @media (min-width: 560px) {
   body { padding: 0 12px; }
@@ -1276,6 +1284,7 @@ function freshMe() {
 
 const state = {
   student: null,
+  pending: null,
   tab: 'today',
   loginGrade: '초3-4',
   today: freshToday(),
@@ -1577,6 +1586,11 @@ async function onLoginSubmit() {
   try {
     const res = await Api.call('registerOrLogin', { name: name, grade: state.loginGrade, pin: pin });
     setLoginLoading(false);
+    if (res && res.pending) {
+      const stu = res.student || {};
+      showPendingScreen({ name: stu.name || name, grade: stu.grade || state.loginGrade });
+      return;
+    }
     enterAppWithStudent({ studentId: res.studentId, name: res.name, grade: res.grade, token: res.token }, res.isNew);
   } catch (err) {
     setLoginLoading(false);
@@ -1596,7 +1610,119 @@ async function quickDemoLogin(studentId) {
   }
 }
 
+/* =========================================================
+   8-2. 선생님 승인 대기 화면
+   ========================================================= */
+function showPendingScreen(info) {
+  const name = (info && info.name) || '';
+  const grade = (info && info.grade) || state.loginGrade;
+  clearSavedStudent();
+  state.student = null;
+  state.pending = { name: name, grade: grade };
+  state.loginGrade = grade;
+  resetCaches();
+  renderTopbar();
+  renderPendingScreen();
+  scrollTop();
+}
+
+function switchFromPending() {
+  const g = state.pending && state.pending.grade;
+  state.pending = null;
+  if (g) state.loginGrade = g;
+  renderLoginScreen();
+  scrollTop();
+}
+
+function handlePendingApproval() {
+  const me = state.student;
+  showPendingScreen(me ? { name: me.name, grade: me.grade } : { name: '', grade: state.loginGrade });
+  toast('선생님 승인 후 이용할 수 있습니다.');
+}
+
+function setPendingError(msg) {
+  const el = document.getElementById('pendingError');
+  if (!el) return;
+  if (!msg) { el.hidden = true; el.textContent = ''; return; }
+  el.hidden = false;
+  el.textContent = msg;
+}
+
+function setPendingLoading(on) {
+  const btn = document.getElementById('pendingCheckBtn');
+  if (!btn) return;
+  btn.disabled = !!on;
+  btn.textContent = on ? '확인 중…' : '승인 확인';
+}
+
+function renderPendingScreen() {
+  const info = state.pending || { name: '', grade: state.loginGrade };
+  document.getElementById('topbar').hidden = true;
+  document.getElementById('bottomNav').hidden = true;
+  document.getElementById('app').classList.add('no-nav');
+  document.getElementById('view').innerHTML =
+    '<section class="login">' +
+      '<div class="login-hero">' +
+        logoSvg('logo-big') +
+        '<p class="login-academy">공필왕 안산채움수학</p>' +
+        '<h1>매일 독해 챌린지</h1>' +
+      '</div>' +
+      '<section class="card pending-card">' +
+        '<p class="empty-emoji">⏳</p>' +
+        '<p class="pending-title">선생님 승인 대기 중</p>' +
+        '<p class="pending-who"><span class="avatar avatar-sm">' + esc((info.name || '?').charAt(0)) + '</span>' + esc(info.name || '') +
+          ' <span class="badge-level">' + esc(info.grade || '') + '</span></p>' +
+        '<p class="pending-desc">선생님이 확인 후 <b>승인</b>으로 바꾸면 바로 열려요!<br>승인 여부를 다시 확인하려면 PIN을 입력하고 <b>승인 확인</b>을 눌러 주세요.</p>' +
+        '<div class="field">' +
+          '<label class="field-label" for="pendingPin">PIN <span class="field-hint">(숫자 4자리)</span></label>' +
+          '<input class="input input-pin" id="pendingPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" autocomplete="off" enterkeyhint="done">' +
+        '</div>' +
+        '<p class="form-error" id="pendingError" role="alert" hidden></p>' +
+        '<button type="button" class="btn btn-primary btn-block" id="pendingCheckBtn">승인 확인</button>' +
+        '<button type="button" class="btn btn-secondary btn-block" data-act="pending-switch">다른 학생으로 바꾸기</button>' +
+      '</section>' +
+      '<p class="login-foot">공필왕 안산채움수학 · 매일 독해 챌린지</p>' +
+    '</section>';
+
+  const pinInput = document.getElementById('pendingPin');
+  if (pinInput) {
+    pinInput.addEventListener('input', function () {
+      pinInput.value = pinInput.value.replace(/[^0-9]/g, '').slice(0, 4);
+    });
+    pinInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); checkPendingApproval(); }
+    });
+  }
+  const btn = document.getElementById('pendingCheckBtn');
+  if (btn) btn.addEventListener('click', checkPendingApproval);
+}
+
+async function checkPendingApproval() {
+  const info = state.pending;
+  if (!info) return;
+  const pinEl = document.getElementById('pendingPin');
+  const pin = (pinEl ? pinEl.value : '').trim();
+  if (!/^\d{4}$/.test(pin)) { setPendingError('PIN은 숫자 4자리로 입력해 주세요.'); if (pinEl) pinEl.focus(); return; }
+  setPendingError('');
+  setPendingLoading(true);
+  try {
+    const res = await Api.call('registerOrLogin', { name: info.name, grade: info.grade, pin: pin });
+    setPendingLoading(false);
+    if (res && res.pending) {
+      if (pinEl) pinEl.value = '';
+      toast('아직 선생님 승인 대기 중이에요. 승인되면 바로 열려요!');
+      return;
+    }
+    state.pending = null;
+    enterAppWithStudent({ studentId: res.studentId, name: res.name, grade: res.grade, token: res.token }, res.isNew);
+  } catch (err) {
+    setPendingLoading(false);
+    setPendingError((err && err.message) || '확인하지 못했어요. 다시 시도해 주세요.');
+  }
+}
+
 function enterAppWithStudent(student, isNew) {
+  state.pending = null;
   state.student = student;
   saveStudent(student);
   resetCaches();
@@ -1612,6 +1738,7 @@ function confirmLogout() {
   if (!window.confirm('다른 학생으로 로그인할까요?\n오늘 푼 기록은 그대로 남아 있어요.')) return;
   clearSavedStudent();
   state.student = null;
+  state.pending = null;
   resetCaches();
   state.tab = 'today';
   renderLoginScreen();
@@ -1622,6 +1749,7 @@ function confirmLogout() {
 function handleAuthFailure(err) {
   clearSavedStudent();
   state.student = null;
+  state.pending = null;
   resetCaches();
   state.tab = 'today';
   renderLoginScreen();
@@ -1674,9 +1802,13 @@ async function loadToday() {
   t.quizIndex = 0; t.answers = []; t.submitting = false;
   renderToday();
   try {
-    const p = await Api.call('today', { grade: state.student.grade });
+    const p = await Api.call('today', {
+      grade: state.student.grade,
+      studentId: state.student.studentId,
+      token: state.student.token
+    });
     try { await fetchProfile(); } catch (err) {
-      if (err && err.code === 'AUTH_FAILED') throw err;
+      if (err && (err.code === 'AUTH_FAILED' || err.code === 'AUTH_REQUIRED' || err.code === 'PENDING_APPROVAL')) throw err;
     }
     if (p && p.empty) {
       t.empty = true; t.loaded = true; t.loading = false;
@@ -1705,7 +1837,8 @@ async function loadToday() {
     renderToday();
   } catch (err) {
     t.loading = false;
-    if (err && err.code === 'AUTH_FAILED') { handleAuthFailure(err); return; }
+    if (err && err.code === 'PENDING_APPROVAL') { handlePendingApproval(); return; }
+    if (err && (err.code === 'AUTH_FAILED' || err.code === 'AUTH_REQUIRED')) { handleAuthFailure(err); return; }
     t.error = (err && err.message) || '오늘의 지문을 불러오지 못했어요.';
     renderToday();
   }
@@ -1727,12 +1860,17 @@ async function loadRankings() {
   r.loading = true; r.error = null;
   renderRanking();
   try {
-    const data = await Api.call('rankings', { month: r.month, grade: r.grade });
+    const data = await Api.call('rankings', {
+      month: r.month, grade: r.grade,
+      studentId: state.student.studentId, token: state.student.token
+    });
     r.data = data; r.loading = false; r.loaded = true;
     if (data && data.month) r.month = data.month;
     renderRanking();
   } catch (err) {
     r.loading = false;
+    if (err && err.code === 'PENDING_APPROVAL') { handlePendingApproval(); return; }
+    if (err && (err.code === 'AUTH_FAILED' || err.code === 'AUTH_REQUIRED')) { handleAuthFailure(err); return; }
     r.error = (err && err.message) || '랭킹을 불러오지 못했어요.';
     renderRanking();
   }
@@ -1748,7 +1886,8 @@ async function loadMe() {
     renderMe();
   } catch (err) {
     m.loading = false;
-    if (err && err.code === 'AUTH_FAILED') { handleAuthFailure(err); return; }
+    if (err && err.code === 'PENDING_APPROVAL') { handlePendingApproval(); return; }
+    if (err && (err.code === 'AUTH_FAILED' || err.code === 'AUTH_REQUIRED')) { handleAuthFailure(err); return; }
     m.error = (err && err.message) || '내 기록을 불러오지 못했어요.';
     renderMe();
   }
@@ -2041,7 +2180,8 @@ async function quizNext() {
       loadToday();
       return;
     }
-    if (err && err.code === 'AUTH_FAILED') { handleAuthFailure(err); return; }
+    if (err && err.code === 'PENDING_APPROVAL') { handlePendingApproval(); return; }
+    if (err && (err.code === 'AUTH_FAILED' || err.code === 'AUTH_REQUIRED')) { handleAuthFailure(err); return; }
     if (err && err.code === 'PASSAGE_CHANGED') {
       toast(err.message || '지문이 바뀌었어요. 다시 불러올게요.');
       loadToday();
@@ -2387,6 +2527,7 @@ document.addEventListener('click', function (e) {
       renderBrowse(); break;
     }
     case 'logout': confirmLogout(); break;
+    case 'pending-switch': switchFromPending(); break;
     case 'reset-demo': confirmResetDemo(); break;
     case 'retry-today': loadToday(); break;
     case 'retry-ranking': loadRankings(); break;
