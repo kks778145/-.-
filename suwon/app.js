@@ -108,12 +108,28 @@
     '</section>';
   }
 
-  // ---------- 대용량 드라이브 링크 ----------
-  function linkCard(l) {
-    return '<a class="link-card" href="' + l.url + '" target="_blank" rel="noopener">' +
-      '<span class="link-top"><span class="link-name">' + esc(l.name) + '</span><span class="link-size">' + esc(l.sizeText) + '</span></span>' +
-      '<span class="link-note">' + esc(l.note) + ' · 용량이 커서 밴드 대신 드라이브에 보관</span>' +
-      '<span class="btn-gold">☁️ 드라이브에서 열기 ↗</span>' +
+  // ---------- 대용량 드라이브 링크 (일반 파일 카드와 같은 흰 카드) ----------
+  function linkFolderName(l, f) {
+    if (f && f.folderName) return f.folderName;
+    var fs = folderByKey(l.key);
+    return fs.length ? fs[0].folderName : (l.note || '드라이브');
+  }
+
+  function linkType(name) {
+    var m = /\.([A-Za-z0-9]{1,6})$/.exec(String(name || ''));
+    return m ? m[1].toUpperCase() : 'FILE';
+  }
+
+  function linkCard(l, f) {
+    var type = linkType(l.name);
+    var tc = TYPE_CLASS[type] || 't-file';
+    return '<a class="file-card" href="' + l.url + '" target="_blank" rel="noopener">' +
+      '<span class="ftype ' + tc + '">' + esc(type) + '</span>' +
+      '<span class="fmeta">' +
+        '<span class="fname">' + esc(dispName(l.name)) + '</span>' +
+        '<span class="fmeta-line">' + esc(linkFolderName(l, f)) + ' · ' + esc(l.sizeText) + '</span>' +
+      '</span>' +
+      '<span class="btn-drive">드라이브에서 열기 ↗</span>' +
     '</a>';
   }
 
@@ -123,7 +139,7 @@
         '<h2 class="section-title">' + title + ' <span class="count">' + list.length + '개</span></h2>' +
         '<p class="section-desc">' + desc + '</p>' +
       '</div>' +
-      list.map(linkCard).join('') +
+      '<div class="file-list">' + list.map(function (l) { return linkCard(l); }).join('') + '</div>' +
     '</section>';
   }
 
@@ -152,8 +168,11 @@
         '<h2 class="section-title">' + f.emoji + ' ' + esc(f.folderName) + ' <span class="count">' + f.count + '개</span></h2>' +
         '<p class="section-desc">' + esc(f.desc) + '</p>' +
         '<a class="btn-folder" href="' + f.folderUrl + '" target="_blank" rel="noopener">📁 밴드 폴더 바로 열기 ↗</a>' +
-      '</div>' +
-      f.links.map(linkCard).join('');
+      '</div>';
+
+    if (f.links && f.links.length) {
+      h += '<div class="file-list">' + f.links.map(function (l) { return linkCard(l, f); }).join('') + '</div>';
+    }
 
     if (f.subOrder && f.subOrder.length) {
       f.subOrder.forEach(function (sub) {
@@ -253,7 +272,7 @@
 
     if (links.length) {
       h += '<section class="section"><h3 class="subhead">☁️ 대용량 드라이브 링크 <span class="count">' + links.length + '개</span></h3>' +
-        links.map(linkCard).join('') + '</section>';
+        '<div class="file-list">' + links.map(function (l) { return linkCard(l); }).join('') + '</div></section>';
     }
 
     return h;
