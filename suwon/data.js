@@ -16,8 +16,6 @@ window.HUB_DATA = {
    "no": 1,
    "emoji": "①",
    "name": "공필왕 학습법 · 브랜드 홍보 카드",
-   "postUrl": "https://www.band.us/band/98344903/post/5",
-   "postTitle": "[홍보 이미지 ①] 공필왕 학습법 · 브랜드 홍보 카드 (5장)",
    "desc": "공필왕 학습법과 브랜드 메시지를 담은 카드 뉴스",
    "count": 5
   },
@@ -25,8 +23,6 @@ window.HUB_DATA = {
    "no": 2,
    "emoji": "②",
    "name": "교육청 보도자료 · 입시 인사이트 카드",
-   "postUrl": "https://www.band.us/band/98344903/post/6",
-   "postTitle": "[홍보 이미지 ②] 교육청 보도자료 · 입시 인사이트 카드 (4장)",
    "desc": "경기도교육청 보도자료와 입시 이슈를 정리한 카드",
    "count": 4
   },
@@ -34,8 +30,6 @@ window.HUB_DATA = {
    "no": 3,
    "emoji": "③",
    "name": "2027 겨울방학 특강 · 예비중 모집 홍보 시안",
-   "postUrl": "https://www.band.us/band/98344903/post/7",
-   "postTitle": "[홍보 이미지 ③] 2027 겨울방학 특강 · 예비중 모집 홍보 시안 (7장)",
    "desc": "겨울방학 특강·예비중 모집 안내 — 일부 시안은 연락처 교체 후 사용",
    "count": 7
   },
@@ -43,8 +37,6 @@ window.HUB_DATA = {
    "no": 4,
    "emoji": "④",
    "name": "퓨처셀프 교재 안내 · 타 센터 참고용",
-   "postUrl": "https://www.band.us/band/98344903/post/8",
-   "postTitle": "[홍보 이미지 ④] 퓨처셀프 교재 안내 · 타 센터 참고용 (4장)",
    "desc": "퓨처셀프 교재 소개와 타 센터 참고 사례",
    "count": 4
   },
@@ -52,8 +44,6 @@ window.HUB_DATA = {
    "no": 5,
    "emoji": "⑤",
    "name": "공필왕 시스템 · 노트 · 4컷 만화",
-   "postUrl": "https://www.band.us/band/98344903/post/9",
-   "postTitle": "[홍보 이미지 ⑤] 공필왕 시스템 · 노트 · 4컷 만화 (5장)",
    "desc": "공필왕 학습 시스템·노트·4컷 만화",
    "count": 5
   },
@@ -61,8 +51,6 @@ window.HUB_DATA = {
    "no": 6,
    "emoji": "⑥",
    "name": "국어문법 진도표 · 예비중·초등한국사 특강",
-   "postUrl": "https://www.band.us/band/98344903/post/10",
-   "postTitle": "[홍보 이미지 ⑥] 국어문법 진도표 · 예비중·초등한국사 특강 (7장)",
    "desc": "국어문법 진도표와 예비중·초등 한국사 특강 시안",
    "count": 7
   }

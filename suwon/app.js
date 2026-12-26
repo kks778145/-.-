@@ -48,7 +48,7 @@
   var groupByNo = {};
   D.groups.forEach(function (g) {
     groupByNo[g.no] = g;
-    g._hay = norm([g.name, g.desc, g.postTitle, '밴드 게시글 홍보 이미지'].join(' '));
+    g._hay = norm([g.name, g.desc, '홍보 이미지'].join(' '));
   });
   D.promos.forEach(function (p) {
     var g = groupByNo[p.group] || { name: '' };
@@ -94,7 +94,6 @@
         '<div class="group-head">' +
           '<div><h3>' + g.emoji + ' ' + esc(g.name) + ' <span class="count">' + items.length + '장</span></h3>' +
           '<p class="group-desc">' + esc(g.desc) + '</p></div>' +
-          '<a class="btn-post" href="' + g.postUrl + '" target="_blank" rel="noopener">밴드 게시글 ↗</a>' +
         '</div>' +
         '<div class="promo-grid">' + items.map(promoCard).join('') + '</div>' +
       '</div>';
@@ -129,23 +128,22 @@
   }
 
   // ---------- 파일 카드 ----------
+  function dispName(n) {
+    // 화면 표시용: '파일.pdf.pdf'처럼 확장자가 두 번 겹친 이름은 한 번만 표시
+    return String(n == null ? '' : n).replace(/(\.[A-Za-z0-9]{1,6})\1$/, '$1');
+  }
+
   function fileCard(x, f) {
     var tc = TYPE_CLASS[x.type] || 't-file';
     return '<a class="file-card" href="' + x.url + '" target="_blank" rel="noopener">' +
       '<span class="ftype ' + tc + '">' + esc(x.type) + '</span>' +
       '<span class="fmeta">' +
-        '<span class="fname">' + esc(x.name) + '</span>' +
+        '<span class="fname">' + esc(dispName(x.name)) + '</span>' +
         (x.alias ? '<span class="falias">📝 ' + esc(x.alias) + '</span>' : '') +
         '<span class="fmeta-line">' + esc(f.folderName) + (x.sub ? ' · ' + esc(x.sub) : '') + ' · ' + esc(x.sizeText) + '</span>' +
       '</span>' +
       '<span class="btn-drive">드라이브에서 열기 ↗</span>' +
     '</a>';
-  }
-
-  function kakaoNote(f) {
-    if (!f.hasKakao) return '';
-    return '<div class="callout">💬 <code>KakaoTalk_...</code> 이름의 파일 ' + f.kakaoCount + '개는 카카오톡에서 받은 원본 이름 그대로입니다. ' +
-      '밴드 파일함은 <b>파일 이름 변경 기능이 없어</b>(폴더 이름만 변경 가능) 이름은 그대로 두고, 각 파일 아래에 어떤 자료인지 적어 두었습니다.</div>';
   }
 
   function folderSection(f) {
@@ -154,7 +152,7 @@
         '<h2 class="section-title">' + f.emoji + ' ' + esc(f.folderName) + ' <span class="count">' + f.count + '개</span></h2>' +
         '<p class="section-desc">' + esc(f.desc) + '</p>' +
         '<a class="btn-folder" href="' + f.folderUrl + '" target="_blank" rel="noopener">📁 밴드 폴더 바로 열기 ↗</a>' +
-      '</div>' + kakaoNote(f) +
+      '</div>' +
       f.links.map(linkCard).join('');
 
     if (f.subOrder && f.subOrder.length) {
@@ -223,8 +221,7 @@
       f.files.forEach(function (x) { if (m(x._hay)) fileHits.push({ f: f, x: x }); });
     });
     var links = D.links.filter(function (l) { return m(l._hay); });
-    var posts = D.groups.filter(function (g) { return m(g._hay); });
-    var total = promos.length + fileHits.length + links.length + posts.length;
+    var total = promos.length + fileHits.length + links.length;
 
     var h = '<div class="search-summary">' +
       '<h2 class="section-title">🔎 “' + esc(q) + '” 검색 결과 <span class="count">' + total + '개</span></h2>' +
@@ -259,14 +256,6 @@
         links.map(linkCard).join('') + '</section>';
     }
 
-    if (posts.length) {
-      h += '<section class="section"><h3 class="subhead">📣 밴드 홍보 이미지 게시글 <span class="count">' + posts.length + '편</span></h3>' +
-        posts.map(function (g) {
-          return '<a class="link-card" href="' + g.postUrl + '" target="_blank" rel="noopener">' +
-            '<span class="link-top"><span class="link-name">' + esc(g.postTitle) + '</span><span class="link-size">' + g.count + '장</span></span>' +
-            '<span class="link-note">' + esc(g.desc) + '</span><span class="btn-gold">밴드 게시글 보기 ↗</span></a>';
-        }).join('') + '</section>';
-    }
     return h;
   }
 
@@ -303,7 +292,6 @@
   var modalDesc = $('#modalDesc');
   var modalNote = $('#modalNote');
   var modalDownload = $('#modalDownload');
-  var modalPost = $('#modalPost');
   var modalPrev = $('#modalPrev');
   var modalNext = $('#modalNext');
   var modalImgWrap = $('#modalImgWrap');
@@ -324,8 +312,6 @@
     else { modalNote.hidden = true; modalNote.textContent = ''; }
     modalDownload.href = p.img;
     modalDownload.setAttribute('download', p.downloadName);
-    var g = p._group || groupByNo[p.group];
-    if (g) { modalPost.href = g.postUrl; modalPost.textContent = g.emoji + ' ' + g.postTitle + ' — 밴드 게시글 보기 ↗'; }
     var multi = state.modalList.length > 1;
     modalPrev.disabled = !multi;
     modalNext.disabled = !multi;
