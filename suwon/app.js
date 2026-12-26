@@ -12,9 +12,8 @@
   var stickyBar = $('#stickyBar');
   var modalEl = $('#modal');
 
-  var state = { tab: 'all', query: '', badge: 'all', modalList: [], modalPos: -1 };
+  var state = { tab: 'all', query: '', modalList: [], modalPos: -1 };
 
-  var BADGE_CLASS = { common: 'b-common', mockup: 'b-mockup', other: 'b-other' };
   var TYPE_CLASS = { PDF: 't-pdf', JPG: 't-img', PNG: 't-img', HWP: 't-hwp', PPTX: 't-ppt', ZIP: 't-zip' };
 
   function esc(s) {
@@ -54,7 +53,7 @@
   D.promos.forEach(function (p) {
     var g = groupByNo[p.group] || { name: '' };
     p._group = g;
-    p._hay = norm([p.title, p.desc, p.note, p.badgeLabel, g.name, (p.tags || []).join(' '), '홍보 이미지 홍보이미지'].join(' '));
+    p._hay = norm([p.title, p.desc, p.note, g.name, (p.tags || []).join(' '), '홍보 이미지 홍보이미지'].join(' '));
   });
   D.folders.forEach(function (f) {
     f.files.forEach(function (x) {
@@ -78,32 +77,22 @@
   }
 
   // ---------- 홍보 이미지 ----------
-  function badgeChip(value, label) {
-    return '<button type="button" class="chip' + (state.badge === value ? ' active' : '') + '" data-badge="' + value + '">' + esc(label) + '</button>';
-  }
-
   function promoCard(p) {
     return '<button type="button" class="promo-card" data-promo="' + p.id + '" aria-label="' + esc(p.title) + ' 크게 보기">' +
       '<span class="promo-thumb"><img src="' + p.thumb + '" alt="' + esc(p.title) + '" loading="lazy" decoding="async" width="' + p.w + '" height="' + p.h + '"></span>' +
       '<span class="promo-body">' +
-        '<span class="badge ' + (BADGE_CLASS[p.badge] || '') + '">' + esc(p.badgeLabel) + '</span>' +
         '<span class="promo-title">' + esc(p.title) + '</span>' +
       '</span>' +
     '</button>';
   }
 
-  function promoCount(badge) {
-    return D.promos.filter(function (p) { return p.badge === badge; }).length;
-  }
-
   function promoSection() {
     var groupsHtml = D.groups.map(function (g) {
-      var all = D.promos.filter(function (p) { return p.group === g.no; });
-      var items = state.badge === 'all' ? all : all.filter(function (p) { return p.badge === state.badge; });
+      var items = D.promos.filter(function (p) { return p.group === g.no; });
       if (!items.length) return '';
       return '<div class="promo-group" data-group="' + g.no + '">' +
         '<div class="group-head">' +
-          '<div><h3>' + g.emoji + ' ' + esc(g.name) + ' <span class="count">' + items.length + (state.badge === 'all' ? '' : '/' + all.length) + '장</span></h3>' +
+          '<div><h3>' + g.emoji + ' ' + esc(g.name) + ' <span class="count">' + items.length + '장</span></h3>' +
           '<p class="group-desc">' + esc(g.desc) + '</p></div>' +
           '<a class="btn-post" href="' + g.postUrl + '" target="_blank" rel="noopener">밴드 게시글 ↗</a>' +
         '</div>' +
@@ -111,21 +100,12 @@
       '</div>';
     }).join('');
 
-    var shown = state.badge === 'all' ? D.promos.length : promoCount(state.badge);
-
     return '<section class="section" id="sec-promo">' +
       '<div class="section-head">' +
-        '<h2 class="section-title">🎨 홍보·안내 이미지 <span class="count">' + shown + '장</span></h2>' +
-        '<p class="section-desc">이미지를 탭하면 크게 보고 저장할 수 있습니다. 배지를 꼭 확인하세요.</p>' +
-        '<div class="badge-filter" role="group" aria-label="배지로 거르기">' +
-          badgeChip('all', '전체 ' + D.promos.length) +
-          badgeChip('common', '공통용 ' + promoCount('common')) +
-          badgeChip('mockup', '참고 시안 ' + promoCount('mockup')) +
-          badgeChip('other', '타 센터 참고 ' + promoCount('other')) +
-        '</div>' +
-        '<div class="callout warn">✅ <b>공통용</b>은 바로 사용 · ⚠️ <b>참고 시안(연락처 교체)</b>은 채움수학·개인 연락처(010.2225.0942 등)가 들어 있어 원장님 학원 정보로 바꿔 사용 · 🚫 <b>타 센터 참고</b>는 다른 학원 홍보물이라 그대로 사용하지 마세요.</div>' +
+        '<h2 class="section-title">🎨 홍보·안내 이미지 <span class="count">' + D.promos.length + '장</span></h2>' +
+        '<p class="section-desc">이미지를 탭하면 크게 보고 저장할 수 있습니다.</p>' +
       '</div>' +
-      (groupsHtml || '<p class="empty">해당 배지의 이미지가 없습니다.</p>') +
+      groupsHtml +
     '</section>';
   }
 
@@ -304,7 +284,6 @@
   function switchTab(key) {
     state.tab = key;
     state.query = '';
-    state.badge = 'all';
     searchInput.value = '';
     render();
     var y = mainEl.getBoundingClientRect().top + window.pageYOffset - stickyBar.offsetHeight - 4;
@@ -320,7 +299,6 @@
 
   // ---------- 모달 ----------
   var modalImg = $('#modalImg');
-  var modalBadge = $('#modalBadge');
   var modalTitle = $('#modalTitle');
   var modalDesc = $('#modalDesc');
   var modalNote = $('#modalNote');
@@ -340,8 +318,6 @@
   function fillModal(p) {
     modalImg.src = p.img;
     modalImg.alt = p.title;
-    modalBadge.className = 'badge ' + (BADGE_CLASS[p.badge] || '');
-    modalBadge.textContent = p.badgeLabel;
     modalTitle.textContent = p.title;
     modalDesc.textContent = p.desc;
     if (p.note) { modalNote.textContent = '⚠️ ' + p.note; modalNote.hidden = false; }
@@ -402,9 +378,6 @@
 
     var gotoBtn = e.target.closest('[data-goto]');
     if (gotoBtn) { switchTab(gotoBtn.dataset.goto); return; }
-
-    var badgeBtn = e.target.closest('[data-badge]');
-    if (badgeBtn && !state.query) { state.badge = badgeBtn.dataset.badge; render(); return; }
 
     var promoBtn = e.target.closest('[data-promo]');
     if (promoBtn) { openModal(promoBtn.dataset.promo); return; }
