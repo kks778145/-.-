@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#18442A">
+  <meta name="description" content="공필왕 수원본부 원장님 모바일 자료실 — 밴드 폴더 자료 103개, 홍보 이미지 32장, 대용량 드라이브 링크 6개를 휴대폰에서 바로 검색하고 여세요.">
+  <title>공필왕 수원본부 자료실</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318442A'/%3E%3Ctext x='32' y='44' font-size='34' font-weight='900' text-anchor='middle' fill='%23C59B27'%3E공%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brand-row">
+        <div class="logo-mark" aria-hidden="true">공필왕</div>
+        <div class="brand-text">
+          <p class="eyebrow">공필왕 수원본부</p>
+          <h1>원장님 자료실</h1>
+        </div>
+      </div>
+      <p class="hero-sub">휴대폰에서 <b>검색</b>하고, <b>바로 열고</b>, <b>바로 저장</b>하세요.</p>
+      <div class="stat-row" aria-label="자료 요약">
+        <span class="stat"><b>103</b> 자료 파일</span>
+        <span class="stat"><b>32</b> 홍보 이미지</span>
+        <span class="stat"><b>6</b> 드라이브 링크</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="sticky-bar" id="stickyBar">
+    <div class="sticky-inner">
+      <div class="search-box">
+        <span class="search-ico" aria-hidden="true">🔎</span>
+        <input id="searchInput" type="search" placeholder="파일명·주제·학년·과목 검색 (예: 답지, 겨울방학)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="자료 검색">
+        <button id="searchClear" class="search-clear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+      </div>
+      <nav class="tabs" id="tabs" aria-label="자료 분류"></nav>
+    </div>
+  </div>
+
+  <main id="main" class="main" aria-live="polite"></main>
+
+  <footer class="footer">
+    <p class="footer-brand">공필왕 수원본부 자료실</p>
+    <p class="footer-links">
+      <a href="https://www.band.us/band/98344903/post" target="_blank" rel="noopener">밴드 게시글</a>
+      <span>·</span>
+      <a href="https://www.band.us/band/98344903/attachment" target="_blank" rel="noopener">밴드 파일함</a>
+      <span>·</span>
+      <a href="https://band.us/band/98344903/post/11" target="_blank" rel="noopener">자료실 공지</a>
+      <span>·</span>
+      <a href="https://drive.google.com/drive/folders/1y0kSp8eQN1wgak5KWRlfxcP9rvBztGrl" target="_blank" rel="noopener">원본 드라이브</a>
+    </p>
+    <p class="footer-note">파일 카드의 <b>드라이브에서 열기</b>는 원본 Google Drive 파일로 연결됩니다.<br>드라이브 링크는 원본 소유자의 공유 설정에 따라 열람이 제한될 수 있습니다.</p>
+    <p class="footer-note">정리일 2026. 12. 26 · 공필왕 수원본부</p>
+  </footer>
+
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" type="button" aria-label="닫기">✕</button>
+      <div class="modal-imgwrap" id="modalImgWrap">
+        <img id="modalImg" src="" alt="">
+      </div>
+      <div class="modal-info" id="modalInfo">
+        <span class="badge" id="modalBadge"></span>
+        <h3 id="modalTitle"></h3>
+        <p class="modal-desc" id="modalDesc"></p>
+        <p class="modal-note" id="modalNote" hidden></p>
+        <div class="modal-actions">
+          <button class="modal-nav" id="modalPrev" type="button" aria-label="이전 이미지">←</button>
+          <a class="btn-save" id="modalDownload" href="#" download>⬇️ 이미지 저장</a>
+          <button class="modal-nav" id="modalNext" type="button" aria-label="다음 이미지">→</button>
+        </div>
+        <a class="modal-post" id="modalPost" href="#" target="_blank" rel="noopener">이 이미지가 실린 밴드 게시글 보기 ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
