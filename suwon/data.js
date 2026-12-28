@@ -1,6 +1,6 @@
-// 공필왕 수원본부 자료실 데이터 (자동 생성: 2026-12-26)
+// 공필왕 수원본부 자료실 데이터 (자동 생성: 2026-12-28)
 window.HUB_DATA = {
- "generated": "2026-12-26",
+ "generated": "2026-12-28",
  "bandName": "공필왕 수원본부",
  "bandUrl": "https://www.band.us/band/98344903",
  "noticeUrl": "https://www.band.us/band/98344903/post/11",
@@ -12,6 +12,11 @@ window.HUB_DATA = {
   "other": "타 센터 참고"
  },
  "recent": [
+  {
+   "type": "promo",
+   "id": "p33",
+   "tag": "최근 추가"
+  },
   {
    "type": "promo",
    "id": "p10",
@@ -34,12 +39,6 @@ window.HUB_DATA = {
    "folder": "class",
    "id": "1OhJVtCqHzRd57KQAjZTZyqRjmUcgMx9t",
    "tag": "최근 정리"
-  },
-  {
-   "type": "file",
-   "folder": "pr",
-   "id": "1IKIzaUqKQc-9ur9T5fWro-cLWsak5LKT",
-   "tag": "최근 정리"
   }
  ],
  "groups": [
@@ -47,7 +46,7 @@ window.HUB_DATA = {
    "no": 1,
    "name": "공필왕 학습법 · 브랜드 홍보 카드",
    "desc": "공필왕 학습법과 브랜드 메시지를 담은 카드 뉴스",
-   "count": 5
+   "count": 6
   },
   {
    "no": 2,
@@ -865,6 +864,36 @@ window.HUB_DATA = {
    "w": 1024,
    "h": 1536,
    "warn": true
+  },
+  {
+   "id": "p33",
+   "num": "1000044885",
+   "order": 33,
+   "group": 1,
+   "badge": "common",
+   "badgeLabel": "공통용",
+   "title": "책은 잘 읽는데, 왜 공부는 어려워할까요? (교과어휘력)",
+   "desc": "글자를 읽는 것과 교과서의 내용을 이해하는 것은 다릅니다 — 사회(공동체) · 과학(응결) · 수학(비례). 교과어휘를 모르면 교과 개념을 이해하기 어렵습니다",
+   "note": "",
+   "tags": [
+    "교과어휘",
+    "교과어휘력",
+    "문해력",
+    "사회",
+    "과학",
+    "수학",
+    "공동체",
+    "응결",
+    "비례",
+    "교과서",
+    "공필왕",
+    "학습법"
+   ],
+   "img": "assets/promo/full/p33.jpg",
+   "thumb": "assets/promo/thumb/p33.jpg",
+   "downloadName": "공필왕_홍보이미지_33_책은잘읽는데왜공부는어려워할까요교과어휘력.jpg",
+   "w": 1122,
+   "h": 1402
   }
  ],
  "folders": [
