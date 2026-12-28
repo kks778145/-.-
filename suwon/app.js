@@ -12,7 +12,7 @@
   var stickyBar = $('#stickyBar');
   var modalEl = $('#modal');
 
-  var state = { tab: 'all', query: '', modalList: [], modalPos: -1 };
+  var state = { tab: 'all', query: '', modalList: [], modalPos: -1, manualOpen: {} };
 
   var TYPE_CLASS = { PDF: 't-pdf', JPG: 't-img', PNG: 't-img', HWP: 't-hwp', PPTX: 't-ppt', ZIP: 't-zip' };
 
@@ -26,6 +26,40 @@
     return String(s == null ? '' : s).toLowerCase().replace(/[^0-9a-z가-힣]/g, '');
   }
 
+  // ---------- 단색 선 아이콘 (SVG · 24 그리드) ----------
+  var ICON_PATHS = {
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+    palette: '<path d="M12 2a10 10 0 0 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3A4.7 4.7 0 0 0 22 10.7C22 6 17.5 2 12 2Z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16.5" cy="10.5" r="1"/>',
+    rocket: '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>',
+    megaphone: '<path d="m3 11 18-5v12L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+    'book-open': '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+    'file-text': '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/>',
+    presentation: '<path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/>',
+    calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>',
+    folder: '<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
+    'folder-open': '<path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/>',
+    archive: '<rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/>',
+    cloud: '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
+    alert: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+    download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
+    pencil: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+    x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+    'chevron-left': '<path d="m15 18-6-6 6-6"/>',
+    'chevron-right': '<path d="m9 18 6-6-6-6"/>',
+    'chevron-down': '<path d="m6 9 6 6 6-6"/>',
+    'chevron-up': '<path d="m18 15-6-6-6 6"/>',
+    external: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+    sparkles: '<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>',
+    image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/>',
+    store: '<path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2 2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/>',
+    'message-circle': '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>'
+  };
+
+  function ic(name, cls) {
+    var p = ICON_PATHS[name] || ICON_PATHS.folder;
+    return '<svg class="ic' + (cls ? ' ' + cls : '') + '" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
+  }
+
   function folderByKey(key) {
     return D.folders.filter(function (f) { return f.key === key; });
   }
@@ -34,15 +68,50 @@
     return folderByKey(key).reduce(function (n, f) { return n + f.count; }, 0);
   }
 
+  function folderIcon(f) {
+    return (f && f.icon) || 'folder';
+  }
+
   var TABS = [
     { key: 'all', label: '전체' },
-    { key: 'promo', emoji: '🎨', label: '홍보이미지', n: D.promos.length },
-    { key: 'manual', emoji: '🚀', label: '신규원장', n: countByKey('manual') },
-    { key: 'notice', emoji: '📢', label: '본사공지', n: countByKey('notice') },
-    { key: 'class', emoji: '📚', label: '수업·답지', n: countByKey('class') },
-    { key: 'pr', emoji: '📣', label: '홍보·설명회', n: countByKey('pr') },
-    { key: 'meeting', emoji: '🗓', label: '본부회의', n: countByKey('meeting') }
+    { key: 'promo', icon: 'palette', label: '홍보이미지', n: D.promos.length },
+    { key: 'manual', icon: 'rocket', label: '신규원장', n: countByKey('manual') },
+    { key: 'notice', icon: 'megaphone', label: '본사공지', n: countByKey('notice') },
+    { key: 'class', icon: 'book-open', label: '수업·답지', n: countByKey('class') },
+    { key: 'pr', icon: 'file-text', label: '홍보 문서', n: countByKey('pr') },
+    { key: 'meeting', icon: 'calendar', label: '본부회의', n: countByKey('meeting') }
   ];
+
+  // ---------- 신규원장 매뉴얼 3묶음 ----------
+  function buildManualBuckets(f) {
+    var cfg = D.manualBuckets || [];
+    var used = {};
+    var out = cfg.map(function (b) {
+      var parts = [];
+      var count = 0;
+      (b.subs || []).forEach(function (sub) {
+        var items = f.files.filter(function (x) { return x.sub === sub && !used[x.id]; });
+        if (!items.length) return;
+        items.forEach(function (x) { used[x.id] = true; });
+        count += items.length;
+        parts.push({ label: (f.subLabel && f.subLabel[sub]) || sub, items: items });
+      });
+      var loose = (b.files || []).map(function (name) {
+        return f.files.filter(function (x) { return x.name === name; })[0];
+      }).filter(function (x) { return x && !used[x.id]; });
+      if (loose.length) {
+        loose.forEach(function (x) { used[x.id] = true; });
+        count += loose.length;
+        parts.push({ label: b.fileLabel || '기타', items: loose });
+      }
+      return { key: b.key, icon: b.icon || 'folder', title: b.title, short: b.short || '', parts: parts, count: count };
+    });
+    var rest = f.files.filter(function (x) { return !used[x.id]; });
+    if (rest.length) {
+      out.push({ key: 'etc', icon: 'file-text', title: '기타', short: '분류되지 않은 자료', parts: [{ label: '기타', items: rest }], count: rest.length });
+    }
+    return out.filter(function (b) { return b.count > 0; });
+  }
 
   // ---------- 검색 색인 ----------
   var groupByNo = {};
@@ -56,8 +125,19 @@
     p._hay = norm([p.title, p.desc, p.note, g.name, (p.tags || []).join(' '), '홍보 이미지 홍보이미지'].join(' '));
   });
   D.folders.forEach(function (f) {
+    f._buckets = (f.key === 'manual' && D.manualBuckets && D.manualBuckets.length) ? buildManualBuckets(f) : null;
+    var bucketByFile = {};
+    if (f._buckets) {
+      f._buckets.forEach(function (b) {
+        b.parts.forEach(function (p) {
+          p.items.forEach(function (x) { bucketByFile[x.id] = b; });
+        });
+      });
+    }
+    var aliasWords = (f.key === 'pr' ? '홍보 문서 홍보문서' : '');
     f.files.forEach(function (x) {
-      x._hay = norm([x.name, x.alias, x.sub, x.type, f.folderName, f.desc, (f.tags || []).join(' '), x.origName].join(' '));
+      var b = bucketByFile[x.id];
+      x._hay = norm([x.name, x.alias, x.sub, x.type, f.folderName, f.desc, (f.tags || []).join(' '), x.origName, aliasWords, b ? b.title + ' ' + b.short : ''].join(' '));
     });
   });
   D.links.forEach(function (l) {
@@ -69,7 +149,7 @@
     tabsEl.innerHTML = TABS.map(function (t) {
       var active = state.tab === t.key && !state.query;
       return '<button type="button" class="tab' + (active ? ' active' : '') + '" data-tab="' + t.key + '" aria-pressed="' + (active ? 'true' : 'false') + '">' +
-        (t.emoji ? '<span aria-hidden="true">' + t.emoji + '</span>' : '') +
+        (t.icon ? ic(t.icon) : '') +
         '<span>' + esc(t.label) + '</span>' +
         (t.n != null ? '<span class="n">' + t.n + '</span>' : '') +
         '</button>';
@@ -92,7 +172,7 @@
       if (!items.length) return '';
       return '<div class="promo-group" data-group="' + g.no + '">' +
         '<div class="group-head">' +
-          '<div><h3>' + g.emoji + ' ' + esc(g.name) + ' <span class="count">' + items.length + '장</span></h3>' +
+          '<div><h3><span class="group-num">' + g.no + '</span> ' + esc(g.name) + ' <span class="count">' + items.length + '장</span></h3>' +
           '<p class="group-desc">' + esc(g.desc) + '</p></div>' +
         '</div>' +
         '<div class="promo-grid">' + items.map(promoCard).join('') + '</div>' +
@@ -101,7 +181,7 @@
 
     return '<section class="section" id="sec-promo">' +
       '<div class="section-head">' +
-        '<h2 class="section-title">🎨 홍보·안내 이미지 <span class="count">' + D.promos.length + '장</span></h2>' +
+        '<h2 class="section-title">' + ic('palette') + ' 홍보 이미지 <span class="count">' + D.promos.length + '장</span></h2>' +
         '<p class="section-desc">이미지를 탭하면 크게 보고 저장할 수 있습니다.</p>' +
       '</div>' +
       groupsHtml +
@@ -129,14 +209,14 @@
         '<span class="fname">' + esc(dispName(l.name)) + '</span>' +
         '<span class="fmeta-line">' + esc(linkFolderName(l, f)) + ' · ' + esc(l.sizeText) + '</span>' +
       '</span>' +
-      '<span class="btn-drive">드라이브에서 열기 ↗</span>' +
+      '<span class="btn-drive">드라이브에서 열기 ' + ic('external', 'ic-sm') + '</span>' +
     '</a>';
   }
 
-  function linksSection(list, title, desc) {
+  function linksSection(list, icon, title, desc) {
     return '<section class="section">' +
       '<div class="section-head">' +
-        '<h2 class="section-title">' + title + ' <span class="count">' + list.length + '개</span></h2>' +
+        '<h2 class="section-title">' + ic(icon) + ' ' + title + ' <span class="count">' + list.length + '개</span></h2>' +
         '<p class="section-desc">' + desc + '</p>' +
       '</div>' +
       '<div class="file-list">' + list.map(function (l) { return linkCard(l); }).join('') + '</div>' +
@@ -149,32 +229,57 @@
     return String(n == null ? '' : n).replace(/(\.[A-Za-z0-9]{1,6})\1$/, '$1');
   }
 
-  function fileCard(x, f) {
+  function fileCard(x, f, tag) {
     var tc = TYPE_CLASS[x.type] || 't-file';
     return '<a class="file-card" href="' + x.url + '" target="_blank" rel="noopener">' +
       '<span class="ftype ' + tc + '">' + esc(x.type) + '</span>' +
       '<span class="fmeta">' +
         '<span class="fname">' + esc(dispName(x.name)) + '</span>' +
-        (x.alias ? '<span class="falias">📝 ' + esc(x.alias) + '</span>' : '') +
-        '<span class="fmeta-line">' + esc(f.folderName) + (x.sub ? ' · ' + esc(x.sub) : '') + ' · ' + esc(x.sizeText) + '</span>' +
+        (x.alias ? '<span class="falias">' + ic('pencil', 'ic-xs') + esc(x.alias) + '</span>' : '') +
+        '<span class="fmeta-line">' + (tag ? '<span class="recent-tag">' + esc(tag) + '</span>' : '') + esc(f.folderName) + (x.sub ? ' · ' + esc(x.sub) : '') + ' · ' + esc(x.sizeText) + '</span>' +
       '</span>' +
-      '<span class="btn-drive">드라이브에서 열기 ↗</span>' +
+      '<span class="btn-drive">드라이브에서 열기 ' + ic('external', 'ic-sm') + '</span>' +
     '</a>';
   }
 
-  function folderSection(f) {
+  function manualDetails(f, defaultOpenKey) {
+    return f._buckets.map(function (b) {
+      var isOpen = Object.prototype.hasOwnProperty.call(state.manualOpen, b.key) ? state.manualOpen[b.key] : (b.key === defaultOpenKey);
+      return '<details class="manual-group" data-bucket="' + esc(b.key) + '"' + (isOpen ? ' open' : '') + '>' +
+        '<summary>' +
+          '<span class="mg-icon" aria-hidden="true">' + ic(b.icon) + '</span>' +
+          '<span class="mg-text">' +
+            '<span class="mg-title">' + esc(b.title) + ' <span class="count">' + b.count + '개</span></span>' +
+            '<span class="mg-sub">' + esc(b.short) + '</span>' +
+          '</span>' +
+          ic('chevron-down', 'mg-chev') +
+        '</summary>' +
+        '<div class="manual-body">' +
+          b.parts.map(function (p) {
+            return '<h4 class="subhead">' + esc(p.label) + ' <span class="count">' + p.items.length + '개</span></h4>' +
+              '<div class="file-list">' + p.items.map(function (x) { return fileCard(x, f); }).join('') + '</div>';
+          }).join('') +
+        '</div>' +
+      '</details>';
+    }).join('');
+  }
+
+  function folderSection(f, opts) {
     var h = '<section class="section" id="sec-' + f.folderId + '">' +
       '<div class="section-head">' +
-        '<h2 class="section-title">' + f.emoji + ' ' + esc(f.folderName) + ' <span class="count">' + f.count + '개</span></h2>' +
+        '<h2 class="section-title">' + ic(folderIcon(f)) + ' ' + esc(f.folderName) + ' <span class="count">' + f.count + '개</span></h2>' +
         '<p class="section-desc">' + esc(f.desc) + '</p>' +
-        '<a class="btn-folder" href="' + f.folderUrl + '" target="_blank" rel="noopener">📁 밴드 폴더 바로 열기 ↗</a>' +
+        (f._buckets ? '<p class="bucket-summary">' + f._buckets.map(function (b) { return esc(b.title) + ' ' + b.count + '개'; }).join(' · ') + '</p>' : '') +
+        '<a class="btn-folder" href="' + f.folderUrl + '" target="_blank" rel="noopener">' + ic('folder') + ' 밴드 폴더 바로 열기 ' + ic('external', 'ic-sm') + '</a>' +
       '</div>';
 
     if (f.links && f.links.length) {
       h += '<div class="file-list">' + f.links.map(function (l) { return linkCard(l, f); }).join('') + '</div>';
     }
 
-    if (f.subOrder && f.subOrder.length) {
+    if (f._buckets) {
+      h += manualDetails(f, opts && opts.openFirst ? f._buckets[0].key : null);
+    } else if (f.subOrder && f.subOrder.length) {
       f.subOrder.forEach(function (sub) {
         var items = f.files.filter(function (x) { return x.sub === sub; });
         if (!items.length) return;
@@ -190,33 +295,91 @@
 
   function emptyFolderNote() {
     var e = D.emptyFolder;
-    return '<section class="section"><div class="callout">📂 <b>' + esc(e.folderName) + '</b> (0개) — ' + esc(e.desc) +
-      ' <a href="' + e.folderUrl + '" target="_blank" rel="noopener">밴드 폴더 열기 ↗</a></div></section>';
+    return '<section class="section"><div class="callout">' + ic('folder-open') + '<b>' + esc(e.folderName) + '</b> (0개) — ' + esc(e.desc) +
+      ' <a href="' + e.folderUrl + '" target="_blank" rel="noopener">밴드 폴더 열기 ' + ic('external', 'ic-xs') + '</a></div></section>';
+  }
+
+  // ---------- 새 자료 (HUB_DATA.recent) ----------
+  function findRecent(e) {
+    if (!e) return null;
+    var tag = e.tag || '최근 정리';
+    if (e.type === 'promo') {
+      var p = D.promos.filter(function (x) { return x.id === e.id; })[0];
+      return p ? { kind: 'promo', p: p, tag: tag } : null;
+    }
+    if (e.type === 'file') {
+      var order = D.folders.filter(function (f) { return f.key === e.folder; });
+      D.folders.forEach(function (f) { if (order.indexOf(f) === -1) order.push(f); });
+      for (var i = 0; i < order.length; i++) {
+        var f = order[i];
+        var x = f.files.filter(function (y) { return y.id === e.id; })[0];
+        if (x) return { kind: 'file', f: f, x: x, tag: tag };
+      }
+      return null;
+    }
+    if (e.type === 'link') {
+      var l = D.links.filter(function (y) { return y.id === e.id; })[0];
+      return l ? { kind: 'link', l: l, tag: tag } : null;
+    }
+    return null;
+  }
+
+  function recentPromoCard(p, tag) {
+    return '<button type="button" class="file-card recent-card recent-promo" data-promo="' + p.id + '" aria-label="' + esc(p.title) + ' 크게 보기">' +
+      '<span class="recent-thumb"><img src="' + p.thumb + '" alt="" loading="lazy" decoding="async" width="' + p.w + '" height="' + p.h + '"></span>' +
+      '<span class="fmeta">' +
+        '<span class="fname">' + esc(p.title) + '</span>' +
+        '<span class="fmeta-line"><span class="recent-tag">' + esc(tag) + '</span>홍보 이미지</span>' +
+      '</span>' +
+      '<span class="btn-drive">크게 보기 ' + ic('image', 'ic-sm') + '</span>' +
+    '</button>';
+  }
+
+  function recentSection() {
+    var items = (D.recent || []).map(findRecent).filter(Boolean);
+    if (!items.length) return '';
+    var cards = items.map(function (it) {
+      if (it.kind === 'promo') return recentPromoCard(it.p, it.tag);
+      if (it.kind === 'link') {
+        var f = folderByKey(it.l.key)[0] || null;
+        var card = linkCard(it.l, f);
+        if (it.tag) card = card.replace('<span class="fmeta-line">', '<span class="fmeta-line"><span class="recent-tag">' + esc(it.tag) + '</span>');
+        return card;
+      }
+      return fileCard(it.x, it.f, it.tag);
+    }).join('');
+    return '<section class="section" id="sec-recent">' +
+      '<div class="section-head">' +
+        '<h2 class="section-title">' + ic('sparkles') + ' 새 자료 <span class="count">' + items.length + '개</span></h2>' +
+        '<p class="section-desc">최근에 정리한 자주 쓰는 자료입니다. 새 자료는 이곳 맨 위에 올라옵니다.</p>' +
+      '</div>' +
+      '<div class="file-list">' + cards + '</div>' +
+    '</section>';
   }
 
   // ---------- 전체 탭 ----------
   function quickTiles() {
     var tiles = [
-      { key: 'promo', e: '🎨', label: '홍보이미지', sub: D.promos.length + '장' },
-      { key: 'manual', e: '🚀', label: '신규원장', sub: countByKey('manual') + '개' },
-      { key: 'notice', e: '📢', label: '본사공지', sub: countByKey('notice') + '개' },
-      { key: 'class', e: '📚', label: '수업·답지', sub: countByKey('class') + '개' },
-      { key: 'pr', e: '📣', label: '홍보·설명회', sub: countByKey('pr') + '개' },
-      { key: 'meeting', e: '🗓', label: '본부회의', sub: countByKey('meeting') + '개' }
+      { key: 'promo', icon: 'palette', label: '홍보이미지', sub: D.promos.length + '장' },
+      { key: 'manual', icon: 'rocket', label: '신규원장', sub: countByKey('manual') + '개' },
+      { key: 'notice', icon: 'megaphone', label: '본사공지', sub: countByKey('notice') + '개' },
+      { key: 'class', icon: 'book-open', label: '수업·답지', sub: countByKey('class') + '개' },
+      { key: 'pr', icon: 'file-text', label: '홍보 문서', sub: countByKey('pr') + '개' },
+      { key: 'meeting', icon: 'calendar', label: '본부회의', sub: countByKey('meeting') + '개' }
     ];
     return '<div class="quick-grid">' + tiles.map(function (t) {
       return '<button type="button" class="quick-tile" data-goto="' + t.key + '">' +
-        '<span class="qe" aria-hidden="true">' + t.e + '</span><b>' + t.label + '</b><span>' + t.sub + '</span></button>';
+        '<span class="qi" aria-hidden="true">' + ic(t.icon) + '</span><b>' + t.label + '</b><span>' + t.sub + '</span></button>';
     }).join('') + '</div>';
   }
 
   function viewAll() {
-    var h = quickTiles() + promoSection();
+    var h = quickTiles() + recentSection() + promoSection();
     ['manual', 'notice', 'class', 'pr', 'meeting'].forEach(function (key) {
       folderByKey(key).forEach(function (f) { h += folderSection(f); });
     });
     h += emptyFolderNote();
-    h += linksSection(D.links, '📦 대용량 드라이브 자료 모아보기', '용량이 커서 밴드에 직접 올리지 않은 자료 6개입니다. 드라이브에서 바로 열거나 내려받으세요.');
+    h += linksSection(D.links, 'archive', '대용량 드라이브 자료 모아보기', '용량이 커서 밴드에 직접 올리지 않은 자료 ' + D.links.length + '개입니다. 드라이브에서 바로 열거나 내려받으세요.');
     return h;
   }
 
@@ -224,7 +387,10 @@
     if (key === 'all') return viewAll();
     if (key === 'promo') return promoSection();
     var h = '';
-    folderByKey(key).forEach(function (f) { h += folderSection(f); });
+    if (key === 'manual') {
+      h += '<div class="manual-tools"><button type="button" class="chip" id="btnManualAll"></button></div>';
+    }
+    folderByKey(key).forEach(function (f) { h += folderSection(f, { openFirst: key === 'manual' }); });
     return h;
   }
 
@@ -243,8 +409,8 @@
     var total = promos.length + fileHits.length + links.length;
 
     var h = '<div class="search-summary">' +
-      '<h2 class="section-title">🔎 “' + esc(q) + '” 검색 결과 <span class="count">' + total + '개</span></h2>' +
-      '<button type="button" class="chip" id="btnClearSearch">검색어 지우기 ✕</button>' +
+      '<h2 class="section-title">' + ic('search') + ' “' + esc(q) + '” 검색 결과 <span class="count">' + total + '개</span></h2>' +
+      '<button type="button" class="chip" id="btnClearSearch">' + ic('x') + ' 검색어 지우기</button>' +
     '</div>';
 
     if (!total) {
@@ -252,7 +418,7 @@
     }
 
     if (promos.length) {
-      h += '<section class="section"><h3 class="subhead">🎨 홍보 이미지 <span class="count">' + promos.length + '장</span></h3>' +
+      h += '<section class="section"><h3 class="subhead">' + ic('palette') + ' 홍보 이미지 <span class="count">' + promos.length + '장</span></h3>' +
         '<div class="promo-grid">' + promos.map(promoCard).join('') + '</div></section>';
     }
 
@@ -265,13 +431,13 @@
         index[name].items.push(hit.x);
       });
       byFolder.forEach(function (grp) {
-        h += '<section class="section"><h3 class="subhead">' + grp.f.emoji + ' ' + esc(grp.f.folderName) + ' <span class="count">' + grp.items.length + '개</span></h3>' +
+        h += '<section class="section"><h3 class="subhead">' + ic(folderIcon(grp.f)) + ' ' + esc(grp.f.folderName) + ' <span class="count">' + grp.items.length + '개</span></h3>' +
           '<div class="file-list">' + grp.items.map(function (x) { return fileCard(x, grp.f); }).join('') + '</div></section>';
       });
     }
 
     if (links.length) {
-      h += '<section class="section"><h3 class="subhead">☁️ 대용량 드라이브 링크 <span class="count">' + links.length + '개</span></h3>' +
+      h += '<section class="section"><h3 class="subhead">' + ic('cloud') + ' 대용량 드라이브 링크 <span class="count">' + links.length + '개</span></h3>' +
         '<div class="file-list">' + links.map(function (l) { return linkCard(l); }).join('') + '</div></section>';
     }
 
@@ -279,6 +445,15 @@
   }
 
   // ---------- 렌더 ----------
+  function syncManualToggleBtn() {
+    var btn = $('#btnManualAll');
+    if (!btn) return;
+    var ds = Array.prototype.slice.call(mainEl.querySelectorAll('details.manual-group'));
+    var allOpen = ds.length > 0 && ds.every(function (d) { return d.open; });
+    btn.innerHTML = ic(allOpen ? 'chevron-up' : 'chevron-down') + '<span>' + (allOpen ? '모두 접기' : '모두 펼치기') + '</span>';
+    btn.setAttribute('aria-pressed', allOpen ? 'true' : 'false');
+  }
+
   function render() {
     renderTabs();
     if (state.query) {
@@ -287,11 +462,13 @@
       mainEl.innerHTML = viewTab(state.tab);
     }
     searchClear.hidden = !state.query;
+    syncManualToggleBtn();
   }
 
   function switchTab(key) {
     state.tab = key;
     state.query = '';
+    state.manualOpen = {};
     searchInput.value = '';
     render();
     var y = mainEl.getBoundingClientRect().top + window.pageYOffset - stickyBar.offsetHeight - 4;
@@ -327,8 +504,13 @@
     modalImg.alt = p.title;
     modalTitle.textContent = p.title;
     modalDesc.textContent = p.desc;
-    if (p.note) { modalNote.textContent = '⚠️ ' + p.note; modalNote.hidden = false; }
-    else { modalNote.hidden = true; modalNote.textContent = ''; }
+    if (p.note) {
+      modalNote.innerHTML = ic('alert', 'ic-sm') + '<span>' + esc(p.note) + '</span>';
+      modalNote.hidden = false;
+    } else {
+      modalNote.hidden = true;
+      modalNote.innerHTML = '';
+    }
     modalDownload.href = p.img;
     modalDownload.setAttribute('download', p.downloadName);
     var multi = state.modalList.length > 1;
@@ -347,7 +529,7 @@
   }
 
   function openModal(id) {
-    var cards = Array.prototype.slice.call(document.querySelectorAll('.promo-card[data-promo]'));
+    var cards = Array.prototype.slice.call(document.querySelectorAll('[data-promo]'));
     var ids = [];
     cards.forEach(function (el) { if (ids.indexOf(el.dataset.promo) === -1) ids.push(el.dataset.promo); });
     if (ids.indexOf(id) === -1) ids = [id];
@@ -388,7 +570,26 @@
     if (promoBtn) { openModal(promoBtn.dataset.promo); return; }
 
     if (e.target.closest('#btnClearSearch')) { clearSearch(); return; }
+
+    if (e.target.closest('#btnManualAll')) {
+      var ds = Array.prototype.slice.call(mainEl.querySelectorAll('details.manual-group'));
+      var allOpen = ds.length > 0 && ds.every(function (d) { return d.open; });
+      ds.forEach(function (d) {
+        d.open = !allOpen;
+        state.manualOpen[d.dataset.bucket] = !allOpen;
+      });
+      syncManualToggleBtn();
+      return;
+    }
   });
+
+  mainEl.addEventListener('toggle', function (e) {
+    var d = e.target;
+    if (d && d.matches && d.matches('details.manual-group')) {
+      state.manualOpen[d.dataset.bucket] = d.open;
+      syncManualToggleBtn();
+    }
+  }, true);
 
   searchInput.addEventListener('input', function () {
     state.query = searchInput.value.trim();

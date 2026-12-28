@@ -11,45 +11,70 @@ window.HUB_DATA = {
   "mockup": "참고 시안(연락처 교체)",
   "other": "타 센터 참고"
  },
+ "recent": [
+  {
+   "type": "promo",
+   "id": "p10",
+   "tag": "최근 정리"
+  },
+  {
+   "type": "file",
+   "folder": "notice",
+   "id": "11oYVPYETSgQWJeJUyyooTY99zRKBTZec",
+   "tag": "최근 정리"
+  },
+  {
+   "type": "file",
+   "folder": "manual",
+   "id": "1bcOIw6Ln1MT0Gi6oa_jWei_m3fnxUo_T",
+   "tag": "최근 정리"
+  },
+  {
+   "type": "file",
+   "folder": "class",
+   "id": "1OhJVtCqHzRd57KQAjZTZyqRjmUcgMx9t",
+   "tag": "최근 정리"
+  },
+  {
+   "type": "file",
+   "folder": "pr",
+   "id": "1IKIzaUqKQc-9ur9T5fWro-cLWsak5LKT",
+   "tag": "최근 정리"
+  }
+ ],
  "groups": [
   {
    "no": 1,
-   "emoji": "①",
    "name": "공필왕 학습법 · 브랜드 홍보 카드",
    "desc": "공필왕 학습법과 브랜드 메시지를 담은 카드 뉴스",
    "count": 5
   },
   {
    "no": 2,
-   "emoji": "②",
    "name": "교육청 보도자료 · 입시 인사이트 카드",
    "desc": "경기도교육청 보도자료와 입시 이슈를 정리한 카드",
    "count": 4
   },
   {
    "no": 3,
-   "emoji": "③",
    "name": "2027 겨울방학 특강 · 예비중 모집 홍보 시안",
    "desc": "겨울방학 특강·예비중 모집 안내 — 일부 시안은 연락처 교체 후 사용",
    "count": 7
   },
   {
    "no": 4,
-   "emoji": "④",
    "name": "퓨처셀프 교재 안내 · 타 센터 참고용",
    "desc": "퓨처셀프 교재 소개와 타 센터 참고 사례",
    "count": 4
   },
   {
    "no": 5,
-   "emoji": "⑤",
    "name": "공필왕 시스템 · 노트 · 4컷 만화",
    "desc": "공필왕 학습 시스템·노트·4컷 만화",
    "count": 5
   },
   {
    "no": 6,
-   "emoji": "⑥",
    "name": "국어문법 진도표 · 예비중·초등한국사 특강",
    "desc": "국어문법 진도표와 예비중·초등 한국사 특강 시안",
    "count": 7
@@ -836,7 +861,6 @@ window.HUB_DATA = {
  "folders": [
   {
    "key": "notice",
-   "emoji": "📢",
    "tab": "본사공지",
    "folderName": "1. 본사공지",
    "folderId": "1774343",
@@ -963,11 +987,11 @@ window.HUB_DATA = {
    "subOrder": [],
    "subLabel": {},
    "hasKakao": true,
-   "kakaoCount": 3
+   "kakaoCount": 3,
+   "icon": "megaphone"
   },
   {
    "key": "class",
-   "emoji": "📚",
    "tab": "수업·답지",
    "folderName": "2. 수업자료·답지",
    "folderId": "1774344",
@@ -1156,11 +1180,11 @@ window.HUB_DATA = {
    "subOrder": [],
    "subLabel": {},
    "hasKakao": false,
-   "kakaoCount": 0
+   "kakaoCount": 0,
+   "icon": "book-open"
   },
   {
    "key": "pr",
-   "emoji": "📣",
    "tab": "홍보·설명회",
    "folderName": "3. 홍보자료",
    "folderId": "1774345",
@@ -1447,11 +1471,11 @@ window.HUB_DATA = {
    "subOrder": [],
    "subLabel": {},
    "hasKakao": true,
-   "kakaoCount": 7
+   "kakaoCount": 7,
+   "icon": "file-text"
   },
   {
    "key": "pr",
-   "emoji": "📣",
    "tab": "홍보·설명회",
    "folderName": "4. 설명회·상담자료",
    "folderId": "1774346",
@@ -1507,11 +1531,11 @@ window.HUB_DATA = {
    "subOrder": [],
    "subLabel": {},
    "hasKakao": false,
-   "kakaoCount": 0
+   "kakaoCount": 0,
+   "icon": "presentation"
   },
   {
    "key": "manual",
-   "emoji": "🚀",
    "tab": "신규원장",
    "folderName": "6. 공필왕 신규원장 매뉴얼",
    "folderId": "1774348",
@@ -1966,7 +1990,7 @@ window.HUB_DATA = {
     {
      "id": "1f24BD7MTjEWKAOlIrIfznJ1jcZjYuoM0",
      "name": "KakaoTalk_20260710_011949630.png",
-     "alias": "중3 국어 문법 특강 안내 — 홍보 이미지 ⑥과 같은 내용 (010-2225-0942·수강료 포함)",
+     "alias": "중3 국어 문법 특강 안내 — 홍보 이미지 6번과 같은 내용 (010-2225-0942·수강료 포함)",
      "size": 1273786,
      "sizeText": "1.2MB",
      "type": "PNG",
@@ -1978,7 +2002,7 @@ window.HUB_DATA = {
     {
      "id": "1PKxE8UYIzYV5CjObgKmr7r1rhha0eQ7v",
      "name": "KakaoTalk_20260710_084813928.png",
-     "alias": "공부는 축적의 힘 — 공필왕·암기왕 — 홍보 이미지 ⑤와 같은 내용",
+     "alias": "공부는 축적의 힘 — 공필왕·암기왕 — 홍보 이미지 5번과 같은 내용",
      "size": 1505116,
      "sizeText": "1.4MB",
      "type": "PNG",
@@ -2184,11 +2208,11 @@ window.HUB_DATA = {
     "": "기본 매뉴얼"
    },
    "hasKakao": true,
-   "kakaoCount": 11
+   "kakaoCount": 11,
+   "icon": "rocket"
   },
   {
    "key": "meeting",
-   "emoji": "🗓",
    "tab": "본부회의",
    "folderName": "7. 수원본부회의",
    "folderId": "1774349",
@@ -2288,7 +2312,51 @@ window.HUB_DATA = {
    "subOrder": [],
    "subLabel": {},
    "hasKakao": false,
-   "kakaoCount": 0
+   "kakaoCount": 0,
+   "icon": "calendar"
+  }
+ ],
+ "manualBuckets": [
+  {
+   "key": "open",
+   "icon": "store",
+   "title": "개원 준비",
+   "short": "전단지 · 홈페이지 사용법",
+   "subs": [
+    "전단지"
+   ],
+   "files": [
+    "홈페이지 사용법 .hwp"
+   ],
+   "fileLabel": "홈페이지 사용법"
+  },
+  {
+   "key": "class",
+   "icon": "book-open",
+   "title": "수업 세팅",
+   "short": "교재표 · 수업진행표 · 퓨처셀프 · 공필 노트",
+   "subs": [
+    "교재표",
+    "수업진행표",
+    "퓨처셀프"
+   ],
+   "files": [
+    "암기왕공필왕노트_표지_A4.pdf",
+    "공필 노트.hwp"
+   ],
+   "fileLabel": "노트 표지 · 공필 노트"
+  },
+  {
+   "key": "ops",
+   "icon": "message-circle",
+   "title": "운영·상담",
+   "short": "상담자료 · 상담용교재",
+   "subs": [
+    "상담자료",
+    "상담용교재"
+   ],
+   "files": [],
+   "fileLabel": ""
   }
  ],
  "emptyFolder": {
