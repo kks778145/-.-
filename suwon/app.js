@@ -52,8 +52,12 @@
     sparkles: '<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>',
     image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/>',
     store: '<path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2 2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/>',
-    'message-circle': '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>'
+    'message-circle': '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+    book: '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>',
+    star: '<path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01Z"/>'
   };
+
+  var WARN_TEXT = '연락처·수강료를 바꿔 사용하세요';
 
   function ic(name, cls) {
     var p = ICON_PATHS[name] || ICON_PATHS.folder;
@@ -137,7 +141,7 @@
     var aliasWords = (f.key === 'pr' ? '홍보 문서 홍보문서' : '');
     f.files.forEach(function (x) {
       var b = bucketByFile[x.id];
-      x._hay = norm([x.name, x.alias, x.sub, x.type, f.folderName, f.desc, (f.tags || []).join(' '), x.origName, aliasWords, b ? b.title + ' ' + b.short : ''].join(' '));
+      x._hay = norm([x.name, x.alias, x.title, x.sub, x.type, f.folderName, f.desc, (f.tags || []).join(' '), x.origName, aliasWords, b ? b.title + ' ' + b.short : ''].join(' '));
     });
   });
   D.links.forEach(function (l) {
@@ -203,9 +207,10 @@
   function linkCard(l, f) {
     var type = linkType(l.name);
     var tc = TYPE_CLASS[type] || 't-file';
-    return '<a class="file-card" href="' + l.url + '" target="_blank" rel="noopener">' +
+    return '<a class="file-card' + (l.badge ? ' pinned' : '') + '" href="' + l.url + '" target="_blank" rel="noopener">' +
       '<span class="ftype ' + tc + '">' + esc(type) + '</span>' +
       '<span class="fmeta">' +
+        (l.badge ? '<span class="pin-badge">' + ic('star', 'ic-xs') + '<span>' + esc(l.badge) + '</span></span>' : '') +
         '<span class="fname">' + esc(dispName(l.name)) + '</span>' +
         '<span class="fmeta-line">' + esc(linkFolderName(l, f)) + ' · ' + esc(l.sizeText) + '</span>' +
       '</span>' +
@@ -231,11 +236,15 @@
 
   function fileCard(x, f, tag) {
     var tc = TYPE_CLASS[x.type] || 't-file';
-    return '<a class="file-card" href="' + x.url + '" target="_blank" rel="noopener">' +
+    var orig = dispName(x.name);
+    // 한글 설명(alias)이 있으면 그것을 큰 제목으로 올리고, 원래 파일명은 작게 남긴다
+    var title = x.title || orig;
+    return '<a class="file-card' + (x.warn ? ' has-warn' : '') + '" href="' + x.url + '" target="_blank" rel="noopener">' +
       '<span class="ftype ' + tc + '">' + esc(x.type) + '</span>' +
       '<span class="fmeta">' +
-        '<span class="fname">' + esc(dispName(x.name)) + '</span>' +
-        (x.alias ? '<span class="falias">' + ic('pencil', 'ic-xs') + esc(x.alias) + '</span>' : '') +
+        '<span class="fname">' + esc(title) + '</span>' +
+        (x.warn ? '<span class="warn-chip">' + ic('alert', 'ic-xs') + '<span>' + WARN_TEXT + '</span></span>' : '') +
+        (x.title && orig && orig !== title ? '<span class="forig">' + esc(orig) + '</span>' : '') +
         '<span class="fmeta-line">' + (tag ? '<span class="recent-tag">' + esc(tag) + '</span>' : '') + esc(f.folderName) + (x.sub ? ' · ' + esc(x.sub) : '') + ' · ' + esc(x.sizeText) + '</span>' +
       '</span>' +
       '<span class="btn-drive">드라이브에서 열기 ' + ic('external', 'ic-sm') + '</span>' +
@@ -351,7 +360,7 @@
     return '<section class="section" id="sec-recent">' +
       '<div class="section-head">' +
         '<h2 class="section-title">' + ic('sparkles') + ' 새 자료 <span class="count">' + items.length + '개</span></h2>' +
-        '<p class="section-desc">최근에 정리한 자주 쓰는 자료입니다. 새 자료는 이곳 맨 위에 올라옵니다.</p>' +
+        '<p class="section-desc">최근에 정리·올린 자료입니다.</p>' +
       '</div>' +
       '<div class="file-list">' + cards + '</div>' +
     '</section>';
@@ -504,8 +513,12 @@
     modalImg.alt = p.title;
     modalTitle.textContent = p.title;
     modalDesc.textContent = p.desc;
-    if (p.note) {
-      modalNote.innerHTML = ic('alert', 'ic-sm') + '<span>' + esc(p.note) + '</span>';
+    if (p.warn || p.note) {
+      var noteHtml = '';
+      if (p.warn) noteHtml += '<span class="modal-warn">' + ic('alert', 'ic-sm') + '<b>' + WARN_TEXT + '</b></span>';
+      if (p.note) noteHtml += '<span class="modal-note-text">' + (p.warn ? '' : ic('alert', 'ic-sm')) + '<span>' + esc(p.note) + '</span></span>';
+      modalNote.className = 'modal-note' + (p.warn ? ' warn' : '');
+      modalNote.innerHTML = noteHtml;
       modalNote.hidden = false;
     } else {
       modalNote.hidden = true;

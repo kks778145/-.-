@@ -104,7 +104,8 @@ window.HUB_DATA = {
    "thumb": "assets/promo/thumb/p01.jpg",
    "downloadName": "공필왕_홍보이미지_01_방법이달라지면공부가달라집니다.jpg",
    "w": 1080,
-   "h": 1350
+   "h": 1350,
+   "warn": true
   },
   {
    "id": "p02",
@@ -328,7 +329,8 @@ window.HUB_DATA = {
    "thumb": "assets/promo/thumb/p10.jpg",
    "downloadName": "공필왕_홍보이미지_10_공필왕몰입특강2027겨울방학.jpg",
    "w": 1086,
-   "h": 1448
+   "h": 1448,
+   "warn": true
   },
   {
    "id": "p11",
@@ -352,7 +354,8 @@ window.HUB_DATA = {
    "thumb": "assets/promo/thumb/p11.jpg",
    "downloadName": "공필왕_홍보이미지_11_예비중준비부터중학교내신까지공필왕.jpg",
    "w": 1086,
-   "h": 1448
+   "h": 1448,
+   "warn": true
   },
   {
    "id": "p12",
@@ -378,7 +381,8 @@ window.HUB_DATA = {
    "thumb": "assets/promo/thumb/p12.jpg",
    "downloadName": "공필왕_홍보이미지_12_부자가된아이들경제특강FinLitEdu연계.jpg",
    "w": 1086,
-   "h": 1448
+   "h": 1448,
+   "warn": true
   },
   {
    "id": "p13",
@@ -403,7 +407,8 @@ window.HUB_DATA = {
    "thumb": "assets/promo/thumb/p13.jpg",
    "downloadName": "공필왕_홍보이미지_13_부자가된아이들경제특강유대인경제교육.jpg",
    "w": 1200,
-   "h": 1697
+   "h": 1697,
+   "warn": true
   },
   {
    "id": "p14",
@@ -453,7 +458,8 @@ window.HUB_DATA = {
    "thumb": "assets/promo/thumb/p15.jpg",
    "downloadName": "공필왕_홍보이미지_15_세계국기탐험왕초등누구나.jpg",
    "w": 1121,
-   "h": 1403
+   "h": 1403,
+   "warn": true
   },
   {
    "id": "p16",
@@ -479,7 +485,8 @@ window.HUB_DATA = {
    "thumb": "assets/promo/thumb/p16.jpg",
    "downloadName": "공필왕_홍보이미지_16_세계국기탐험왕예비초등35학년.jpg",
    "w": 1121,
-   "h": 1403
+   "h": 1403,
+   "warn": true
   },
   {
    "id": "p17",
@@ -832,7 +839,8 @@ window.HUB_DATA = {
    "thumb": "assets/promo/thumb/p31.jpg",
    "downloadName": "공필왕_홍보이미지_31_초등한국사특강6개월과정.jpg",
    "w": 1024,
-   "h": 1536
+   "h": 1536,
+   "warn": true
   },
   {
    "id": "p32",
@@ -855,7 +863,8 @@ window.HUB_DATA = {
    "thumb": "assets/promo/thumb/p32.jpg",
    "downloadName": "공필왕_홍보이미지_32_중3국어문법특강주2회3주완성.jpg",
    "w": 1024,
-   "h": 1536
+   "h": 1536,
+   "warn": true
   }
  ],
  "folders": [
@@ -898,7 +907,8 @@ window.HUB_DATA = {
      "mime": "image/jpeg",
      "url": "https://drive.google.com/file/d/1LW4IhgMDlSrmU0t2oTaOmOZZMGJUOdnM/view?usp=drivesdk",
      "sub": "",
-     "origName": "KakaoTalk_20260320_214640840_02.jpg"
+     "origName": "KakaoTalk_20260320_214640840_02.jpg",
+     "title": "공필왕 60분 수업 시스템 안내"
     },
     {
      "id": "1FRngNfRMjmOETJd7RfJOXKEqC0wIhUWD",
@@ -910,7 +920,8 @@ window.HUB_DATA = {
      "mime": "image/jpeg",
      "url": "https://drive.google.com/file/d/1FRngNfRMjmOETJd7RfJOXKEqC0wIhUWD/view?usp=drivesdk",
      "sub": "",
-     "origName": "KakaoTalk_20260320_214640840_01.jpg"
+     "origName": "KakaoTalk_20260320_214640840_01.jpg",
+     "title": "공필왕 60분 수업의 이해 — 4단계 안내"
     },
     {
      "id": "1PB_z4EJ4FNO4lHEBpmvHmKiyOqgTKqe-",
@@ -946,7 +957,8 @@ window.HUB_DATA = {
      "mime": "image/png",
      "url": "https://drive.google.com/file/d/146y1sY6uGiONesFZl2uEhvQw13n_xEKw/view?usp=drivesdk",
      "sub": "",
-     "origName": "KakaoTalk_20251118_083958121_02.png"
+     "origName": "KakaoTalk_20251118_083958121_02.png",
+     "title": "공필왕 수업 운영 안내 만화"
     },
     {
      "id": "1xqiYZxfLZRVjWpMfH0bsVNhEoHCjcCct",
@@ -1014,14 +1026,15 @@ window.HUB_DATA = {
     {
      "id": "1yqlLt1sIhShj8255lmDO5Am2rjllFQrA",
      "name": "ChatGPT Image 2026년 6월 1일 오후 09_59_18.png",
-     "alias": "",
+     "alias": "암기왕 자기주도 체크리스트 (4차시)",
      "size": 1363962,
      "sizeText": "1.3MB",
      "type": "PNG",
      "mime": "image/png",
      "url": "https://drive.google.com/file/d/1yqlLt1sIhShj8255lmDO5Am2rjllFQrA/view?usp=drivesdk",
      "sub": "답지",
-     "origName": "ChatGPT Image 2026년 6월 1일 오후 09_59_18.png"
+     "origName": "ChatGPT Image 2026년 6월 1일 오후 09_59_18.png",
+     "title": "암기왕 자기주도 체크리스트 (4차시)"
     },
     {
      "id": "11j8jN96JjGerGPsg4eDpydf-MYY8pRys",
@@ -1212,7 +1225,8 @@ window.HUB_DATA = {
      "mime": "image/png",
      "url": "https://drive.google.com/file/d/1Aq2W5tTVfC2flvfO3pqp5FPPgPD-kN4O/view?usp=drivesdk",
      "sub": "",
-     "origName": "KakaoTalk_20260609_190601178_02.png"
+     "origName": "KakaoTalk_20260609_190601178_02.png",
+     "title": "교과서 암기왕 — 6월 한정 출시 이벤트 포스터"
     },
     {
      "id": "1ZoAbQw0HNZNQAqQ26DOcqfdUGBHvNlEI",
@@ -1224,7 +1238,8 @@ window.HUB_DATA = {
      "mime": "image/png",
      "url": "https://drive.google.com/file/d/1ZoAbQw0HNZNQAqQ26DOcqfdUGBHvNlEI/view?usp=drivesdk",
      "sub": "",
-     "origName": "KakaoTalk_20260609_190601178_03.png"
+     "origName": "KakaoTalk_20260609_190601178_03.png",
+     "title": "공부는 이해한 것을 기억으로 남기는 과정 (브랜드 카드)"
     },
     {
      "id": "1kj1S5TS-irdqhjEKu785-l5a6VFRxEx3",
@@ -1236,7 +1251,8 @@ window.HUB_DATA = {
      "mime": "image/png",
      "url": "https://drive.google.com/file/d/1kj1S5TS-irdqhjEKu785-l5a6VFRxEx3/view?usp=drivesdk",
      "sub": "",
-     "origName": "KakaoTalk_20260609_190601178_01.png"
+     "origName": "KakaoTalk_20260609_190601178_01.png",
+     "title": "공부의 기본은 이해하고 정리하는 힘입니다 (학습법 카드)"
     },
     {
      "id": "1X_FxssRVYy7oKD5pc-zye5PXRoevS2-d",
@@ -1248,7 +1264,8 @@ window.HUB_DATA = {
      "mime": "image/png",
      "url": "https://drive.google.com/file/d/1X_FxssRVYy7oKD5pc-zye5PXRoevS2-d/view?usp=drivesdk",
      "sub": "",
-     "origName": "KakaoTalk_20260609_190601178.png"
+     "origName": "KakaoTalk_20260609_190601178.png",
+     "title": "문제를 풀기 전에, 교과 이해력을 키웁니다 (학습법 카드)"
     },
     {
      "id": "1QlRjevgmtv3bOLXpOSZXmahpnAro-k8d",
@@ -1260,7 +1277,8 @@ window.HUB_DATA = {
      "mime": "image/png",
      "url": "https://drive.google.com/file/d/1QlRjevgmtv3bOLXpOSZXmahpnAro-k8d/view?usp=drivesdk",
      "sub": "",
-     "origName": "KakaoTalk_20260609_190601178_04.png"
+     "origName": "KakaoTalk_20260609_190601178_04.png",
+     "title": "공부는 결국 이해한 것을 기억으로 남기는 과정 (브랜드 카드 2)"
     },
     {
      "id": "1rcG1m7UFCsDGYb5w7RP__xDhmDMoyat9",
@@ -1272,7 +1290,9 @@ window.HUB_DATA = {
      "mime": "image/png",
      "url": "https://drive.google.com/file/d/1rcG1m7UFCsDGYb5w7RP__xDhmDMoyat9/view?usp=drivesdk",
      "sub": "",
-     "origName": "KakaoTalk_20260609_190511923.png"
+     "origName": "KakaoTalk_20260609_190511923.png",
+     "title": "기적의 교과서 암기왕 — 문제집이 아니라 시스템이다",
+     "warn": true
     },
     {
      "id": "1pA6kNes-81RDw2bGvO2MJxKlTeDxagQe",
@@ -1284,7 +1304,9 @@ window.HUB_DATA = {
      "mime": "image/png",
      "url": "https://drive.google.com/file/d/1pA6kNes-81RDw2bGvO2MJxKlTeDxagQe/view?usp=drivesdk",
      "sub": "",
-     "origName": "KakaoTalk_20260609_190435887.png"
+     "origName": "KakaoTalk_20260609_190435887.png",
+     "title": "선생&공필왕 특강 — 초등 한국사·국어 특강",
+     "warn": true
     },
     {
      "id": "1pTordS1bgPy6u2XsIR4FOQp2QFFJRqTn",
@@ -1301,74 +1323,82 @@ window.HUB_DATA = {
     {
      "id": "1yrt0h9zJku3A7X16hrLNAfoD9f0xKOkE",
      "name": "초등한국사특강.png",
-     "alias": "",
+     "alias": "초등 한국사 특강 (6개월 과정)",
      "size": 1773750,
      "sizeText": "1.7MB",
      "type": "PNG",
      "mime": "image/png",
      "url": "https://drive.google.com/file/d/1yrt0h9zJku3A7X16hrLNAfoD9f0xKOkE/view?usp=drivesdk",
      "sub": "",
-     "origName": "초등한국사특강.png"
+     "origName": "초등한국사특강.png",
+     "title": "초등 한국사 특강 (6개월 과정)",
+     "warn": true
     },
     {
      "id": "1st6wQgaurmGHFtQkJUbfCzdpngBL8xrW",
      "name": "국어특강 안내문.png",
-     "alias": "",
+     "alias": "공필왕 예비중 국어특강 안내문",
      "size": 1697575,
      "sizeText": "1.6MB",
      "type": "PNG",
      "mime": "image/png",
      "url": "https://drive.google.com/file/d/1st6wQgaurmGHFtQkJUbfCzdpngBL8xrW/view?usp=drivesdk",
      "sub": "",
-     "origName": "국어특강 안내문.png"
+     "origName": "국어특강 안내문.png",
+     "title": "공필왕 예비중 국어특강 안내문",
+     "warn": true
     },
     {
      "id": "1JgIVjM3qaDVXfA3S8JT60Ix9qYgE6_MJ",
      "name": "1774563890847.png",
-     "alias": "",
+     "alias": "교과서로 공부를 필기로 훈련합니다",
      "size": 3408544,
      "sizeText": "3.3MB",
      "type": "PNG",
      "mime": "image/png",
      "url": "https://drive.google.com/file/d/1JgIVjM3qaDVXfA3S8JT60Ix9qYgE6_MJ/view?usp=drivesdk",
      "sub": "",
-     "origName": "1774563890847.png"
+     "origName": "1774563890847.png",
+     "title": "교과서로 공부를 필기로 훈련합니다"
     },
     {
      "id": "1S5lXGt8adlWCAh6nQoUCmn6HrVSNLS4c",
      "name": "김승리.zip",
-     "alias": "",
+     "alias": "만년 꼴찌 김승리의 성적 향상기 (카드뉴스 6장)",
      "size": 1248035,
      "sizeText": "1.2MB",
      "type": "ZIP",
      "mime": "application/x-zip-compressed",
      "url": "https://drive.google.com/file/d/1S5lXGt8adlWCAh6nQoUCmn6HrVSNLS4c/view?usp=drivesdk",
      "sub": "",
-     "origName": "김승리.zip"
+     "origName": "김승리.zip",
+     "title": "만년 꼴찌 김승리의 성적 향상기 (카드뉴스 6장)"
     },
     {
      "id": "1JT989NH2xj0d00txltkCyJxSbX2kBeX0",
      "name": "1773012402329.jpg",
-     "alias": "",
+     "alias": "공부도 두레박 원리입니다",
      "size": 395279,
      "sizeText": "386KB",
      "type": "JPG",
      "mime": "image/jpeg",
      "url": "https://drive.google.com/file/d/1JT989NH2xj0d00txltkCyJxSbX2kBeX0/view?usp=drivesdk",
      "sub": "",
-     "origName": "1773012402329.jpg"
+     "origName": "1773012402329.jpg",
+     "title": "공부도 두레박 원리입니다"
     },
     {
      "id": "1C4I4AY5q9DZFAYM7xrcA8xcjolw1OSOU",
      "name": "file_0000000077b47206b14e34778cdaf957.png",
-     "alias": "",
+     "alias": "교과별 물통 비유 삽화",
      "size": 1035784,
      "sizeText": "1012KB",
      "type": "PNG",
      "mime": "image/png",
      "url": "https://drive.google.com/file/d/1C4I4AY5q9DZFAYM7xrcA8xcjolw1OSOU/view?usp=drivesdk",
      "sub": "",
-     "origName": "file_0000000077b47206b14e34778cdaf957.png"
+     "origName": "file_0000000077b47206b14e34778cdaf957.png",
+     "title": "교과별 물통 비유 삽화"
     },
     {
      "id": "1IgomiCvA0GQo8L82zEX-86OE1b-C8OVu",
@@ -1409,14 +1439,16 @@ window.HUB_DATA = {
     {
      "id": "1z4q0RxDPX-TqIcDmnhdFOY72TCa9uD5e",
      "name": "공필학습법카드뉴스.zip",
-     "alias": "",
+     "alias": "공필왕 학습법 카드뉴스 (7장)",
      "size": 1579480,
      "sizeText": "1.5MB",
      "type": "ZIP",
      "mime": "application/x-zip-compressed",
      "url": "https://drive.google.com/file/d/1z4q0RxDPX-TqIcDmnhdFOY72TCa9uD5e/view?usp=drivesdk",
      "sub": "",
-     "origName": "공필학습법카드뉴스"
+     "origName": "공필학습법카드뉴스",
+     "title": "공필왕 학습법 카드뉴스 (7장)",
+     "warn": true
     },
     {
      "id": "1fYkopCH77yo-lQrzpknt9IbpYZilGbEB",
@@ -1445,14 +1477,16 @@ window.HUB_DATA = {
     {
      "id": "1Ipjd28_ALDCMicHtHsTlI1Q-E2C7vfcb",
      "name": "카드뉴스.png",
-     "alias": "",
+     "alias": "지금이야, 너의 시간 — 공필왕 상담문의 카드",
      "size": 1283869,
      "sizeText": "1.2MB",
      "type": "PNG",
      "mime": "image/png",
      "url": "https://drive.google.com/file/d/1Ipjd28_ALDCMicHtHsTlI1Q-E2C7vfcb/view?usp=drivesdk",
      "sub": "",
-     "origName": "카드뉴스"
+     "origName": "카드뉴스",
+     "title": "지금이야, 너의 시간 — 공필왕 상담문의 카드",
+     "warn": true
     },
     {
      "id": "1IKIzaUqKQc-9ur9T5fWro-cLWsak5LKT",
@@ -1493,38 +1527,43 @@ window.HUB_DATA = {
     {
      "id": "1bYSA7dEqqy3V4C9hYiLuxA8QmLm2TrgC",
      "name": "공필왕프로포즈.jpg",
-     "alias": "",
+     "alias": "공필왕을 세상에 선(選) 보이다 — 대표 글",
      "size": 2173413,
      "sizeText": "2.1MB",
      "type": "JPG",
      "mime": "image/jpeg",
      "url": "https://drive.google.com/file/d/1bYSA7dEqqy3V4C9hYiLuxA8QmLm2TrgC/view?usp=drivesdk",
      "sub": "",
-     "origName": "공필왕프로포즈"
+     "origName": "공필왕프로포즈",
+     "title": "공필왕을 세상에 선(選) 보이다 — 대표 글"
     },
     {
      "id": "15R5VN7E0MRmx3V1hTCu7x069hMQ9CwtY",
      "name": "강연회전단지.jpg",
-     "alias": "",
+     "alias": "공방공습 특별 강연회 (홍진현 대표 초청)",
      "size": 953760,
      "sizeText": "931KB",
      "type": "JPG",
      "mime": "image/jpeg",
      "url": "https://drive.google.com/file/d/15R5VN7E0MRmx3V1hTCu7x069hMQ9CwtY/view?usp=drivesdk",
      "sub": "",
-     "origName": "강연회전단지"
+     "origName": "강연회전단지",
+     "title": "공방공습 특별 강연회 (홍진현 대표 초청)",
+     "warn": true
     },
     {
      "id": "1glB8YPRwNsqKj3-6SnYf4lSOQBma-tRg",
      "name": "강연회전단지 (2).jpg",
-     "alias": "",
+     "alias": "초등부터 준비하는 수능 특별 강연회",
      "size": 1988793,
      "sizeText": "1.9MB",
      "type": "JPG",
      "mime": "image/jpeg",
      "url": "https://drive.google.com/file/d/1glB8YPRwNsqKj3-6SnYf4lSOQBma-tRg/view?usp=drivesdk",
      "sub": "",
-     "origName": "강연회전단지"
+     "origName": "강연회전단지",
+     "title": "초등부터 준비하는 수능 특별 강연회",
+     "warn": true
     }
    ],
    "links": [],
@@ -1649,7 +1688,8 @@ window.HUB_DATA = {
      "mime": "image/jpeg",
      "url": "https://drive.google.com/file/d/11uHE6UYNcbkd5KEEIpHLX0QInQitp5EG/view?usp=drivesdk",
      "sub": "상담자료",
-     "origName": "공필왕 안내문.jpg"
+     "origName": "공필왕 안내문.jpg",
+     "warn": true
     },
     {
      "id": "1enJ-klGtKEpF4-_hnx-H2wCly7JR7jVr",
@@ -1997,7 +2037,9 @@ window.HUB_DATA = {
      "mime": "image/png",
      "url": "https://drive.google.com/file/d/1f24BD7MTjEWKAOlIrIfznJ1jcZjYuoM0/view?usp=drivesdk",
      "sub": "전단지",
-     "origName": "KakaoTalk_20260710_011949630.png"
+     "origName": "KakaoTalk_20260710_011949630.png",
+     "title": "중3 국어 문법 특강 안내",
+     "warn": true
     },
     {
      "id": "1PKxE8UYIzYV5CjObgKmr7r1rhha0eQ7v",
@@ -2009,7 +2051,8 @@ window.HUB_DATA = {
      "mime": "image/png",
      "url": "https://drive.google.com/file/d/1PKxE8UYIzYV5CjObgKmr7r1rhha0eQ7v/view?usp=drivesdk",
      "sub": "전단지",
-     "origName": "KakaoTalk_20260710_084813928.png"
+     "origName": "KakaoTalk_20260710_084813928.png",
+     "title": "공부는 축적의 힘 — 공필왕·암기왕"
     },
     {
      "id": "1_L4o-CKMxWGfLMpfuBqJVRsqazPxhxHG",
@@ -2021,7 +2064,9 @@ window.HUB_DATA = {
      "mime": "image/png",
      "url": "https://drive.google.com/file/d/1_L4o-CKMxWGfLMpfuBqJVRsqazPxhxHG/view?usp=drivesdk",
      "sub": "전단지",
-     "origName": "KakaoTalk_20260622_220649971.png"
+     "origName": "KakaoTalk_20260622_220649971.png",
+     "title": "공필왕 예비중 국어특강 안내",
+     "warn": true
     },
     {
      "id": "1ypfBQbZogK0SpVDB4yWjADaVuxQtnW99",
@@ -2033,7 +2078,9 @@ window.HUB_DATA = {
      "mime": "image/png",
      "url": "https://drive.google.com/file/d/1ypfBQbZogK0SpVDB4yWjADaVuxQtnW99/view?usp=drivesdk",
      "sub": "전단지",
-     "origName": "KakaoTalk_20260622_220709897.png"
+     "origName": "KakaoTalk_20260622_220709897.png",
+     "title": "공필왕 초등 한국사 특강 안내",
+     "warn": true
     },
     {
      "id": "1gcKZcECMDGfiywtoPQoxpjiYP6xJP-DE",
@@ -2045,7 +2092,9 @@ window.HUB_DATA = {
      "mime": "image/png",
      "url": "https://drive.google.com/file/d/1gcKZcECMDGfiywtoPQoxpjiYP6xJP-DE/view?usp=drivesdk",
      "sub": "전단지",
-     "origName": "KakaoTalk_20260611_130657162.png"
+     "origName": "KakaoTalk_20260611_130657162.png",
+     "title": "여름방학 국어문법 완성반 특강 — 책통클럽서창학원",
+     "warn": true
     },
     {
      "id": "1mBKPKDxTPs9NeUK18jvjhRELO85LEci9",
@@ -2057,7 +2106,9 @@ window.HUB_DATA = {
      "mime": "image/png",
      "url": "https://drive.google.com/file/d/1mBKPKDxTPs9NeUK18jvjhRELO85LEci9/view?usp=drivesdk",
      "sub": "전단지",
-     "origName": "KakaoTalk_20260611_130657162_01.png"
+     "origName": "KakaoTalk_20260611_130657162_01.png",
+     "title": "2학기 3단원 준비반 — 책통클럽서창학원",
+     "warn": true
     },
     {
      "id": "1MJkOecp4Y5rWNBjTs2XxauzZBKcTQPFd",
@@ -2069,7 +2120,8 @@ window.HUB_DATA = {
      "mime": "image/png",
      "url": "https://drive.google.com/file/d/1MJkOecp4Y5rWNBjTs2XxauzZBKcTQPFd/view?usp=drivesdk",
      "sub": "전단지",
-     "origName": "KakaoTalk_20260609_190601178_04.png"
+     "origName": "KakaoTalk_20260609_190601178_04.png",
+     "title": "공부는 결국 이해한 것을 기억으로 남기는 과정 (브랜드 카드 2)"
     },
     {
      "id": "1fRVbZqrrB11awrl6xZNNFJvjXx_PFd4C",
@@ -2081,7 +2133,8 @@ window.HUB_DATA = {
      "mime": "image/png",
      "url": "https://drive.google.com/file/d/1fRVbZqrrB11awrl6xZNNFJvjXx_PFd4C/view?usp=drivesdk",
      "sub": "전단지",
-     "origName": "KakaoTalk_20260609_190601178.png"
+     "origName": "KakaoTalk_20260609_190601178.png",
+     "title": "문제를 풀기 전에, 교과 이해력을 키웁니다 (학습법 카드)"
     },
     {
      "id": "19o4KVBg23Ik4G96xm_x-9WFkOCDsPwKq",
@@ -2093,7 +2146,8 @@ window.HUB_DATA = {
      "mime": "image/png",
      "url": "https://drive.google.com/file/d/19o4KVBg23Ik4G96xm_x-9WFkOCDsPwKq/view?usp=drivesdk",
      "sub": "전단지",
-     "origName": "KakaoTalk_20260609_190601178_01.png"
+     "origName": "KakaoTalk_20260609_190601178_01.png",
+     "title": "공부의 기본은 이해하고 정리하는 힘입니다 (학습법 카드)"
     },
     {
      "id": "1fTNBgzDA5yA8LQ62KMLNUZ4o00y3r6CJ",
@@ -2105,7 +2159,9 @@ window.HUB_DATA = {
      "mime": "image/png",
      "url": "https://drive.google.com/file/d/1fTNBgzDA5yA8LQ62KMLNUZ4o00y3r6CJ/view?usp=drivesdk",
      "sub": "전단지",
-     "origName": "KakaoTalk_20260609_190511923.png"
+     "origName": "KakaoTalk_20260609_190511923.png",
+     "title": "기적의 교과서 암기왕 — 문제집이 아니라 시스템이다",
+     "warn": true
     },
     {
      "id": "1-bPsIDE00q-2FtyY2w0ZcEIJ-p58nO0U",
@@ -2117,31 +2173,37 @@ window.HUB_DATA = {
      "mime": "image/png",
      "url": "https://drive.google.com/file/d/1-bPsIDE00q-2FtyY2w0ZcEIJ-p58nO0U/view?usp=drivesdk",
      "sub": "전단지",
-     "origName": "KakaoTalk_20260609_190435887.png"
+     "origName": "KakaoTalk_20260609_190435887.png",
+     "title": "선생&공필왕 특강 — 초등 한국사·국어 특강",
+     "warn": true
     },
     {
      "id": "1dguH-ejWpuzHMjoeMHBmXUE9cFHrB2zk",
      "name": "국어특강 안내문.png",
-     "alias": "",
+     "alias": "공필왕 예비중 국어특강 안내문",
      "size": 1697575,
      "sizeText": "1.6MB",
      "type": "PNG",
      "mime": "image/png",
      "url": "https://drive.google.com/file/d/1dguH-ejWpuzHMjoeMHBmXUE9cFHrB2zk/view?usp=drivesdk",
      "sub": "전단지",
-     "origName": "국어특강 안내문.png"
+     "origName": "국어특강 안내문.png",
+     "title": "공필왕 예비중 국어특강 안내문",
+     "warn": true
     },
     {
      "id": "1r_f9Fay8dnFtxQbYqzap64xZ69yuMcl6",
      "name": "전단지.jpg",
-     "alias": "",
+     "alias": "공필왕 교과서 공부 비법 전단지",
      "size": 281549,
      "sizeText": "275KB",
      "type": "JPG",
      "mime": "image/jpeg",
      "url": "https://drive.google.com/file/d/1r_f9Fay8dnFtxQbYqzap64xZ69yuMcl6/view?usp=drivesdk",
      "sub": "전단지",
-     "origName": "전단지.jpg"
+     "origName": "전단지.jpg",
+     "title": "공필왕 교과서 공부 비법 전단지",
+     "warn": true
     },
     {
      "id": "1P30win5ToFm6nBzk_54hCgS_LnSqzCni",
@@ -2186,7 +2248,8 @@ window.HUB_DATA = {
      "name": "공필왕 교재표.pdf",
      "sizeText": "51.7MB",
      "note": "6. 공필왕 신규원장 매뉴얼/교재표",
-     "url": "https://drive.google.com/file/d/1VeHsNbFZ4B6Zh1jcFy93rD6QYuDQ9duH/view?usp=drivesdk"
+     "url": "https://drive.google.com/file/d/1VeHsNbFZ4B6Zh1jcFy93rD6QYuDQ9duH/view?usp=drivesdk",
+     "badge": "자주 찾는 자료"
     }
    ],
    "subOrder": [
@@ -2347,12 +2410,22 @@ window.HUB_DATA = {
    "fileLabel": "노트 표지 · 공필 노트"
   },
   {
-   "key": "ops",
+   "key": "counsel",
    "icon": "message-circle",
-   "title": "운영·상담",
-   "short": "상담자료 · 상담용교재",
+   "title": "상담자료",
+   "short": "공필왕 소개 · 프로그램 · 안내문 · 메뉴판",
    "subs": [
-    "상담자료",
+    "상담자료"
+   ],
+   "files": [],
+   "fileLabel": ""
+  },
+  {
+   "key": "counsel-book",
+   "icon": "book",
+   "title": "상담용 교재",
+   "short": "상담용 초3~중1 국어·사회·과학·역사 교재 21권",
+   "subs": [
     "상담용교재"
    ],
    "files": [],
@@ -2397,7 +2470,8 @@ window.HUB_DATA = {
    "sizeText": "51.7MB",
    "note": "6. 공필왕 신규원장 매뉴얼/교재표",
    "key": "manual",
-   "url": "https://drive.google.com/file/d/1VeHsNbFZ4B6Zh1jcFy93rD6QYuDQ9duH/view?usp=drivesdk"
+   "url": "https://drive.google.com/file/d/1VeHsNbFZ4B6Zh1jcFy93rD6QYuDQ9duH/view?usp=drivesdk",
+   "badge": "자주 찾는 자료"
   },
   {
    "id": "1TY6APNUTX44jyOXHb_gY-5W7V7vlbc0J",
